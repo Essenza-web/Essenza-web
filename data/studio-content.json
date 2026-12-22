@@ -1,0 +1,42 @@
+{
+  "brandName": "Essenza",
+  "heroTitle": "Essenza — the essence of life.",
+  "heroSubtitle": "Curated herbal formulations, fine fragrances, and clean cosmetics presented for showcase and discovery.",
+  "heroImage": "",
+  "aboutText": "",
+  "products": [
+    {
+      "id": "herb-01",
+      "name": "Calm Sage Botanical Oil",
+      "category": "herbal",
+      "pricePKR": 2800,
+      "size": "30 ml",
+      "shape": "Dropper Bottle",
+      "inStock": true,
+      "description": "Lightweight cold-pressed botanical oil for daily hydration and calm.",
+      "images": []
+    },
+    {
+      "id": "frag-01",
+      "name": "Linen & Cedar Eau de Parfum",
+      "category": "fragrance",
+      "pricePKR": 4500,
+      "size": "50 ml",
+      "shape": "Square Glass Flacon",
+      "inStock": true,
+      "description": "Crisp white linen opening over soft cedar and warm musk.",
+      "images": []
+    },
+    {
+      "id": "cosm-01",
+      "name": "Dew Tint Lip & Cheek Balm",
+      "category": "cosmetics",
+      "pricePKR": 1950,
+      "size": "12 g",
+      "shape": "Minimal Jar",
+      "inStock": true,
+      "description": "Buildable sheer botanical tint enriched with shea and jojoba.",
+      "images": []
+    }
+  ]
+}
