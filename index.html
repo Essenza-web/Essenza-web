@@ -6,7 +6,7 @@
   <title>Essenza — Natural Glow &amp; Botanical Atelier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -30,8 +30,8 @@
     .announce-bar {
       background: var(--charcoal);
       color: #f3f2ef;
-      font-size: 0.72rem;
-      letter-spacing: 0.02em;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
       padding: 8px 24px;
       display: flex;
       justify-content: center;
@@ -62,7 +62,7 @@
     .brand-wordmark {
       font-family: var(--serif);
       font-size: 1.55rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       font-weight: 600;
       text-transform: uppercase;
       white-space: nowrap;
@@ -73,12 +73,15 @@
       gap: 18px;
       font-size: 0.8rem;
       color: var(--ink);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a { white-space: nowrap; padding: 4px 0; border-bottom: 1px solid transparent; }
     .nav-links a:hover, .nav-links a.active { border-bottom-color: var(--ink); }
 
-    .header-tools { display: flex; align-items: center; gap: 12px; }
+    .header-tools { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
     .search-box {
       display: inline-flex;
       align-items: center;
@@ -91,7 +94,7 @@
       border: none;
       outline: none;
       background: transparent;
-      width: 118px;
+      width: 104px;
       font-size: 0.8rem;
       color: var(--ink);
     }
@@ -99,7 +102,7 @@
       border: 1px solid var(--line);
       background: var(--bg);
       color: var(--ink);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       padding: 4px 7px;
       cursor: pointer;
     }
@@ -113,7 +116,7 @@
       align-items: center;
       justify-content: center;
       padding: 4px;
-      font-size: 0.78rem;
+      font-size: 0.86rem;
     }
     .count-badge {
       position: absolute;
@@ -131,15 +134,15 @@
       padding: 0 3px;
     }
     .burger-btn { display: none; background: transparent; border: none; font-size: 1.2rem; cursor: pointer; }
-    .mobile-left-icons { display: none; align-items: center; gap: 10px; }
+    .mobile-left-icons { display: none; align-items: center; gap: 12px; }
 
     /* Hero Banner */
     .hero {
       position: relative;
       max-width: 1380px;
       margin: 0 auto;
-      min-height: 540px;
-      background: linear-gradient(90deg, rgba(235, 229, 220, 0.92) 0%, rgba(235, 229, 220, 0.48) 48%, rgba(235, 229, 220, 0.12) 100%), var(--warm);
+      min-height: 560px;
+      background: var(--warm);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -150,40 +153,43 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: 62% center;
       z-index: 0;
     }
     .hero-scrim {
       position: relative;
       z-index: 1;
       width: 100%;
+      min-height: 560px;
       padding: 64px 56px;
-      background: linear-gradient(90deg, rgba(240, 235, 227, 0.88) 0%, rgba(240, 235, 227, 0.56) 44%, rgba(240, 235, 227, 0) 78%);
+      display: flex;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(235, 228, 218, 0.94) 0%, rgba(235, 228, 218, 0.68) 38%, rgba(235, 228, 218, 0.08) 76%);
     }
-    .hero-copy { max-width: 440px; }
+    .hero-copy { max-width: 460px; }
     .hero-copy h1 {
       font-family: var(--serif);
-      font-size: clamp(2.4rem, 4.1vw, 3.65rem);
-      line-height: 1.04;
+      font-size: clamp(2.6rem, 4.4vw, 3.85rem);
+      line-height: 1.02;
       font-weight: 500;
       color: var(--ink);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .hero-copy h1 em { font-style: italic; font-weight: 500; }
+    .hero-copy h1 em { font-style: italic; font-weight: 400; }
     .hero-copy p {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #2f3330;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       max-width: 360px;
     }
     .cta-dark {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       background: var(--charcoal);
       color: #ffffff;
       padding: 12px 20px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
       border: 1px solid var(--charcoal);
       cursor: pointer;
@@ -202,8 +208,8 @@
     }
     .strip-intro h2 {
       font-family: var(--serif);
-      font-size: 2rem;
-      line-height: 1.12;
+      font-size: 2.05rem;
+      line-height: 1.1;
       font-weight: 500;
       margin-bottom: 18px;
     }
@@ -231,7 +237,7 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--ink);
       font-size: 0.68rem;
       font-weight: 500;
@@ -249,7 +255,7 @@
       height: 34px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--ink);
       cursor: pointer;
       display: inline-flex;
@@ -258,26 +264,26 @@
     }
 
     html[dir="rtl"] body { font-family: var(--urdu), var(--sans); }
-    html[dir="rtl"] .hero-scrim { background: linear-gradient(270deg, rgba(240, 235, 227, 0.88) 0%, rgba(240, 235, 227, 0.56) 44%, rgba(240, 235, 227, 0) 78%); }
+    html[dir="rtl"] .hero-scrim { background: linear-gradient(270deg, rgba(235, 228, 218, 0.94) 0%, rgba(235, 228, 218, 0.68) 38%, rgba(235, 228, 218, 0.08) 76%); }
     html[dir="rtl"] .strip-pill { left: auto; right: 10px; }
     html[dir="rtl"] .strip-next { right: auto; left: 12px; }
 
     @media (max-width: 980px) {
       .nav-links, .search-box, .header-tools .mini-select, .header-tools .desktop-only { display: none; }
-      .announce-desktop { display: none; }
+      .announce-item.announce-desktop { display: none; }
       .announce-mobile { display: inline-flex; }
       .burger-btn, .mobile-left-icons { display: inline-flex; }
       .header-inner { padding: 12px 16px; }
-      .brand-wordmark { font-size: 1.15rem; letter-spacing: 0.1em; }
+      .brand-wordmark { font-size: 1.15rem; letter-spacing: 0.12em; }
 
       .hero { min-height: auto; background: var(--bg); display: block; }
-      .hero-media { position: relative; height: 280px; }
-      .hero-scrim { position: static; background: var(--bg); padding: 26px 20px 16px; }
+      .hero-media { position: relative; height: 280px; object-position: center; }
+      .hero-scrim { position: static; min-height: auto; background: var(--bg); padding: 26px 20px 16px; }
       .hero-copy { max-width: 100%; }
       .hero-copy h1 { font-size: 2.35rem; }
 
       .strip-section { grid-template-columns: 1fr; padding: 20px 20px 48px; gap: 18px; }
-      .strip-intro h2 { font-size: 1.45rem; margin-bottom: 12px; }
+      .strip-intro h2 { font-size: 1.5rem; margin-bottom: 12px; }
       .strip-track { grid-auto-columns: 44%; }
       .strip-next { display: none; }
     }
@@ -286,10 +292,16 @@
 <body>
   <div class="announce-bar" role="region" aria-label="Announcements">
     <span class="announce-item announce-desktop">Pure Botanical Formulations</span>
+    <span class="announce-item announce-desktop">•</span>
     <span class="announce-item announce-desktop">Free Shipping in Pakistan</span>
+    <span class="announce-item announce-desktop">•</span>
     <span class="announce-item announce-desktop">Reviews 4.9 ★★★★★</span>
+    <span class="announce-item announce-desktop">•</span>
     <span class="announce-item announce-desktop">Sourced from Swat</span>
+    <span class="announce-item announce-desktop">•</span>
     <span class="announce-item announce-desktop">International Delivery</span>
+    <span class="announce-item announce-desktop">•</span>
+    <span class="announce-item announce-desktop" id="announceRate">PKR / USD</span>
     <span class="announce-item announce-mobile">Reviews 4.9 ★★★★★ · Free Shipping</span>
   </div>
 
