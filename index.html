@@ -1,1 +1,342 @@
-Essenza
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essenza — The Essence of Life</title>
+  <meta name="description" content="Essenza clean skincare, herbal botanicals, fine fragrance, and cosmetics." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f7f5;
+      --ink: #1f2321;
+      --ink-muted: #5c635f;
+      --sage: #6d7f71;
+      --sage-dark: #516155;
+      --line: #e4e7e4;
+      --radius: 4px;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-family: var(--serif); font-size: 1.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .currency-select { border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 6px 10px; border-radius: var(--radius); font-size: 0.8rem; font-weight: 500; }
+    .cart-btn { border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 7px 14px; border-radius: var(--radius); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .cart-btn:hover { background: var(--sage-dark); border-color: var(--sage-dark); }
+
+    .hero { max-width: 1200px; margin: 0 auto; padding: 64px 24px 72px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+    .hero-eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.1rem); font-weight: 400; line-height: 1.08; margin-bottom: 18px; }
+    .hero p { color: var(--ink-muted); font-size: 1rem; max-width: 480px; margin-bottom: 28px; }
+    .hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary { background: var(--sage-dark); color: #fff; border: 1px solid var(--sage-dark); padding: 12px 24px; border-radius: var(--radius); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 12px 24px; border-radius: var(--radius); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .hero-visual { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); aspect-ratio: 4 / 5; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-placeholder { text-align: center; color: var(--ink-muted); font-family: var(--serif); font-size: 1.3rem; font-style: italic; padding: 24px; }
+
+    .section { max-width: 1200px; margin: 0 auto; padding: 56px 24px; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .section-head h2 { font-family: var(--serif); font-size: 2.1rem; font-weight: 400; }
+    .section-head p { color: var(--ink-muted); font-size: 0.92rem; max-width: 460px; }
+
+    .cat-grid, .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .cat-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; transition: border-color 0.2s ease; }
+    .cat-card:hover { border-color: var(--sage); }
+    .cat-card h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; margin-bottom: 8px; }
+    .cat-card p { color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .cat-link { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage-dark); font-weight: 500; }
+
+    .product-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+    .product-img-wrap { background: var(--bg-soft); aspect-ratio: 4 / 5; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .product-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .product-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sage); }
+    .stock-badge.out { color: #9c4a47; }
+    .product-body h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+    .product-desc { color: var(--ink-muted); font-size: 0.88rem; flex: 1; }
+    .product-specs { font-size: 0.8rem; color: var(--ink-muted); }
+    .product-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 4px; }
+    .price { font-weight: 600; font-size: 0.95rem; }
+    .add-btn { background: var(--ink); color: #fff; border: none; padding: 8px 14px; border-radius: var(--radius); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .add-btn:hover { background: var(--sage-dark); }
+    .add-btn:disabled { background: #c5cac6; cursor: not-allowed; }
+
+    .cart-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 60; display: none; }
+    .cart-overlay.open { display: block; }
+    .cart-drawer { position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100vh; background: var(--bg); z-index: 70; border-left: 1px solid var(--line); display: flex; flex-direction: column; transition: right 0.25s ease; }
+    .cart-drawer.open { right: 0; }
+    .cart-head { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .cart-head h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; color: var(--ink-muted); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 18px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .cart-item-title { font-weight: 500; font-size: 0.92rem; }
+    .cart-item-sub { font-size: 0.8rem; color: var(--ink-muted); }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 26px; height: 26px; border: 1px solid var(--line); background: var(--bg-soft); border-radius: var(--radius); }
+    .cart-foot { padding: 20px 24px; border-top: 1px solid var(--line); background: var(--bg-soft); }
+    .cart-total-row { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 14px; }
+    .wa-btn { width: 100%; background: var(--sage-dark); color: #fff; border: none; padding: 13px; border-radius: var(--radius); font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .wa-btn:hover { background: var(--ink); }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 36px 24px; background: var(--bg-soft); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: var(--ink-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } .cat-grid, .product-grid { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
+    @media (max-width: 600px) { .cat-grid, .product-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" id="navBrand">Essenza</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="herbal.html">Herbal</a>
+        <a href="fragrance.html">Fragrance</a>
+        <a href="cosmetics.html">Cosmetics</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="PKR">PKR</option>
+          <option value="USD">USD</option>
+        </select>
+        <button id="openCartBtn" class="cart-btn">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow" id="heroEyebrow">Clean Botanical Skincare</div>
+        <h1 id="heroTitle">Essenza — the essence of life.</h1>
+        <p id="heroSubtitle">
+          Thoughtfully formulated herbal remedies, refined fragrances, and clean cosmetics crafted for calm, everyday rituals.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#featured" class="btn-primary">Shop Featured</a>
+          <a href="about.html" class="btn-outline">Our Story</a>
+        </div>
+      </div>
+      <div class="hero-visual" id="heroVisual">
+        <div class="hero-placeholder" id="heroPlaceholder">Essenza Editorial Collection</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Explore Collections</h2>
+        <p>Curated lines formulated with pure botanicals and minimal, honest ingredients.</p>
+      </div>
+      <div class="cat-grid">
+        <a href="herbal.html" class="cat-card">
+          <div><h3>Herbal Products</h3><p>Botanical oils, soothing balms, and plant-powered skin care.</p></div>
+          <span class="cat-link">Browse Herbal →</span>
+        </a>
+        <a href="fragrance.html" class="cat-card">
+          <div><h3>Fragrance</h3><p>Subtle, long-wearing scents blended from crisp woods and florals.</p></div>
+          <span class="cat-link">Browse Fragrance →</span>
+        </a>
+        <a href="cosmetics.html" class="cat-card">
+          <div><h3>Cosmetics</h3><p>Lightweight, skin-first color and daily essentials.</p></div>
+          <span class="cat-link">Browse Cosmetics →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="featured">
+      <div class="section-head">
+        <h2>Featured Essentials</h2>
+        <p>Signature pieces available for direct order via WhatsApp.</p>
+      </div>
+      <div class="product-grid" id="featuredGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong id="footerBrand">Essenza</strong> — The essence of life.</div>
+      <div class="footer-links">
+        <a href="herbal.html">Herbal</a>
+        <a href="fragrance.html">Fragrance</a>
+        <a href="cosmetics.html">Cosmetics</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-head">
+      <h3>Your Bag</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">PKR 0</span>
+      </div>
+      <button class="wa-btn" id="whatsappCheckoutBtn">Order on WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    const WHATSAPP_NUMBER = "923452728832";
+    const CONTENT_URL = "data/studio-content.json";
+    const USD_RATE = 278;
+
+    const DEFAULT_CONTENT = {
+      brandName: "Essenza",
+      heroEyebrow: "Clean Botanical Skincare",
+      heroTitle: "Essenza — the essence of life.",
+      heroSubtitle: "Thoughtfully formulated herbal remedies, refined fragrances, and clean cosmetics crafted for calm, everyday rituals.",
+      heroImage: "",
+      products: [
+        { id: "herb-01", name: "Calm Sage Botanical Oil", category: "herbal", pricePKR: 2800, size: "30 ml", shape: "Dropper Bottle", inStock: true, description: "Lightweight cold-pressed botanical oil for daily hydration and calm.", images: [""] },
+        { id: "frag-01", name: "Linen & Cedar Eau de Parfum", category: "fragrance", pricePKR: 4500, size: "50 ml", shape: "Square Glass Flacon", inStock: true, description: "Crisp white linen opening over soft cedar and warm musk.", images: [""] },
+        { id: "cosm-01", name: "Dew Tint Lip & Cheek Balm", category: "cosmetics", pricePKR: 1950, size: "12 g", shape: "Minimal Jar", inStock: true, description: "Buildable sheer botanical tint enriched with shea and jojoba.", images: [""] }
+      ]
+    };
+
+    let content = DEFAULT_CONTENT;
+    let currency = localStorage.getItem("essenza_currency") || "PKR";
+    let cart = JSON.parse(localStorage.getItem("essenza_cart") || "[]");
+
+    const currencySelect = document.getElementById("currencySelect");
+    currencySelect.value = currency;
+
+    function formatPrice(pkr) {
+      const val = Number(pkr) || 0;
+      if (currency === "USD") return `$${(val / USD_RATE).toFixed(2)}`;
+      return `PKR ${val.toLocaleString("en-PK")}`;
+    }
+
+    function saveCart() {
+      localStorage.setItem("essenza_cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(productId) {
+      const prod = (content.products || []).find((p) => p.id === productId);
+      if (!prod || prod.inStock === false) return;
+      const existing = cart.find((i) => i.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, pricePKR: prod.pricePKR, qty: 1 });
+      saveCart();
+      openCart();
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      saveCart();
+    }
+
+    function renderHero() {
+      document.getElementById("navBrand").textContent = content.brandName || "Essenza";
+      document.getElementById("footerBrand").textContent = content.brandName || "Essenza";
+      document.getElementById("heroEyebrow").textContent = content.heroEyebrow || DEFAULT_CONTENT.heroEyebrow;
+      document.getElementById("heroTitle").textContent = content.heroTitle || DEFAULT_CONTENT.heroTitle;
+      document.getElementById("heroSubtitle").textContent = content.heroSubtitle || DEFAULT_CONTENT.heroSubtitle;
+      if (content.heroImage && content.heroImage.trim()) {
+        document.getElementById("heroVisual").innerHTML = `<img src="${content.heroImage}" alt="${content.brandName || "Essenza"}" />`;
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("featuredGrid");
+      const items = (content.products || []).slice(0, 6);
+      grid.innerHTML = items.map((p) => {
+        const imgSrc = Array.isArray(p.images) && p.images[0] ? p.images[0] : "";
+        const inStock = p.inStock !== false;
+        return `
+          <article class="product-card">
+            <div class="product-img-wrap">${imgSrc ? `<img src="${imgSrc}" alt="${p.name}" />` : `<span class="hero-placeholder">${p.category || "Essenza"}</span>`}</div>
+            <div class="product-body">
+              <div class="product-meta"><span>${p.category || "Collection"}</span><span class="stock-badge ${inStock ? "" : "out"}">${inStock ? "In Stock" : "Out of Stock"}</span></div>
+              <h3>${p.name}</h3>
+              <p class="product-desc">${p.description || ""}</p>
+              <div class="product-specs">${[p.size, p.shape].filter(Boolean).join(" • ")}</div>
+              <div class="product-foot">
+                <span class="price">${formatPrice(p.pricePKR)}</span>
+                <button class="add-btn" ${inStock ? "" : "disabled"} onclick="addToCart('${p.id}')">${inStock ? "Add to Bag" : "Sold Out"}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color:var(--ink-muted); font-size:0.9rem;">Your bag is empty.</p>`;
+        document.getElementById("cartTotal").textContent = formatPrice(0);
+        return;
+      }
+      let totalPKR = 0;
+      wrap.innerHTML = cart.map((i) => {
+        totalPKR += (Number(i.pricePKR) || 0) * i.qty;
+        return `<div class="cart-item"><div><div class="cart-item-title">${i.name}</div><div class="cart-item-sub">${formatPrice(i.pricePKR)} each</div></div><div class="qty-controls"><button class="qty-btn" onclick="updateQty('${i.id}', -1)">-</button><span>${i.qty}</span><button class="qty-btn" onclick="updateQty('${i.id}', 1)">+</button></div></div>`;
+      }).join("");
+      document.getElementById("cartTotal").textContent = formatPrice(totalPKR);
+    }
+
+    function openCart() { document.getElementById("cartOverlay").classList.add("open"); document.getElementById("cartDrawer").classList.add("open"); }
+    function closeCart() { document.getElementById("cartOverlay").classList.remove("open"); document.getElementById("cartDrawer").classList.remove("open"); }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("cartOverlay").addEventListener("click", closeCart);
+    currencySelect.addEventListener("change", (e) => { currency = e.target.value; localStorage.setItem("essenza_currency", currency); renderProducts(); renderCart(); });
+
+    document.getElementById("whatsappCheckoutBtn").addEventListener("click", () => {
+      if (!cart.length) return;
+      let totalPKR = 0;
+      const lines = cart.map((i) => { totalPKR += (Number(i.pricePKR) || 0) * i.qty; return `• ${i.name} x${i.qty} — ${formatPrice(i.pricePKR * i.qty)}`; });
+      const msg = `Hello Essenza, I would like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${formatPrice(totalPKR)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    async function init() {
+      try {
+        const res = await fetch(`${CONTENT_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) { const data = await res.json(); if (data && typeof data === "object") content = { ...DEFAULT_CONTENT, ...data }; }
+      } catch (err) { console.warn("Using default Essenza content:", err); }
+      renderHero();
+      renderProducts();
+      renderCart();
+    }
+
+    init();
+  </script>
+</body>
+</html>
+
