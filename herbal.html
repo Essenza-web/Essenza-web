@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essenza — Herbal Botanicals</title>
+  <meta name="description" content="Essenza herbal botanicals, oils, and balms." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f6f4;
+      --sage-banner: #cfd9d1;
+      --ink: #171918;
+      --charcoal: #1f2321;
+      --muted: #5c635f;
+      --sage: #6d7f71;
+      --sage-dark: #4f5f53;
+      --line: #e2e6e2;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --urdu: "Noto Nastaliq Urdu", "Noto Sans Arabic", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    html[dir="rtl"] body { font-family: var(--urdu), var(--sans); line-height: 2.1; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .utility-header { max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+    .utility-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .switcher-select { border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 6px 10px; font-size: 0.78rem; font-weight: 500; font-family: var(--sans); }
+    .brand-emblem { width: 78px; height: 78px; border: 1.5px solid var(--ink); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--serif); line-height: 1; position: relative; }
+    .brand-emblem::after { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(23, 25, 24, 0.25); border-radius: 50%; pointer-events: none; }
+    .brand-emblem strong { font-size: 1.65rem; font-weight: 500; font-style: italic; }
+    .brand-emblem span { font-size: 0.55rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 2px; }
+
+    .utility-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+    .cart-btn { background: var(--ink); color: #fff; border: none; font-size: 0.74rem; padding: 7px 12px; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; font-family: var(--sans); }
+    .cart-btn:hover { background: var(--sage-dark); }
+    .search-box { display: flex; border: 1px solid var(--line); background: var(--bg); }
+    .search-box input { border: none; outline: none; padding: 6px 10px; font-size: 0.8rem; width: 150px; color: var(--ink); font-family: inherit; }
+    .search-box button { border: none; background: var(--surface); padding: 0 10px; font-size: 0.8rem; }
+
+    .main-nav { background: var(--charcoal); color: #fff; }
+    .main-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
+    .main-nav a { font-size: 0.78rem; letter-spacing: 0.06em; padding: 12px 16px; color: #e6eae7; transition: background 0.15s ease, color 0.15s ease; }
+    .main-nav a:hover, .main-nav a.active { background: #fff; color: var(--ink); font-weight: 500; }
+
+    .page-banner { background: var(--sage-banner); border-bottom: 1px solid var(--line); }
+    .page-banner-inner { max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+    .page-banner h1 { font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 500; color: var(--ink); }
+    html[dir="rtl"] .page-banner h1 { font-family: var(--urdu), var(--serif); }
+    .page-banner p { color: #2b322d; max-width: 520px; font-size: 0.94rem; }
+
+    .band { max-width: 1200px; margin: 0 auto; padding: 44px 24px 64px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 7px 14px; font-size: 0.78rem; }
+    .pill-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .product-card { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; }
+    .product-media { aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; position: relative; }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; }
+    .thumbs { display: flex; gap: 6px; padding: 8px 14px 0; }
+    .thumb-dot { width: 34px; height: 34px; border: 1px solid var(--line); overflow: hidden; padding: 0; background: var(--surface); }
+    .thumb-dot.active { border-color: var(--ink); }
+    .thumb-dot img { width: 100%; height: 100%; object-fit: cover; }
+    .product-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .product-meta { display: flex; justify-content: space-between; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sage-dark); }
+    .stock-out { color: #9c4a47; }
+    .product-body h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+    html[dir="rtl"] .product-body h3 { font-family: var(--urdu), var(--serif); }
+    .product-desc { font-size: 0.86rem; color: var(--muted); flex: 1; }
+    .product-specs { font-size: 0.8rem; color: var(--muted); }
+    .product-foot { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .add-btn { background: var(--sage-dark); color: #fff; border: none; padding: 8px 14px; font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .add-btn:hover { background: var(--ink); }
+    .add-btn:disabled { background: #c5cac6; cursor: not-allowed; }
+
+    .cart-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 60; display: none; }
+    .cart-overlay.open { display: block; }
+    .cart-drawer { position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100vh; background: var(--bg); z-index: 70; border-left: 1px solid var(--line); display: flex; flex-direction: column; transition: right 0.25s ease; }
+    .cart-drawer.open { right: 0; }
+    .cart-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .cart-head h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; color: var(--muted); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 26px; height: 26px; border: 1px solid var(--line); background: var(--surface); }
+    .cart-foot { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--surface); }
+    .cart-total-row { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 12px; }
+    .wa-btn { width: 100%; background: var(--sage-dark); color: #fff; border: none; padding: 12px; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .wa-btn:hover { background: var(--ink); }
+
+    .site-footer { border-top: 1px solid var(--line); background: var(--bg); }
+    .footer-main { max-width: 1200px; margin: 0 auto; padding: 42px 24px 30px; display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 32px; align-items: start; }
+    .footer-col h4 { font-size: 0.86rem; font-weight: 600; margin-bottom: 12px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .footer-col a, .footer-col li { font-size: 0.82rem; color: var(--muted); }
+    .footer-bottom { border-top: 1px solid var(--line); }
+    .footer-bottom-inner { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 900px) {
+      .utility-header { grid-template-columns: 1fr; justify-items: center; }
+      .utility-left, .utility-right { justify-content: center; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .product-grid, .footer-main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="utility-header">
+    <div class="utility-left">
+      <select id="langSelect" class="switcher-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="ur">اردو</option>
+      </select>
+      <select id="currencySelect" class="switcher-select" aria-label="Currency">
+        <option value="PKR">PKR</option>
+        <option value="USD">USD</option>
+      </select>
+    </div>
+
+    <a href="index.html" class="brand-emblem" aria-label="Essenza Home">
+      <strong>e's</strong>
+      <span>essenza</span>
+    </a>
+
+    <div class="utility-right">
+      <button id="openCartBtn" class="cart-btn">
+        <span data-i18n="bagLabel">Bag</span> (<span id="cartCount">0</span>)
+      </button>
+      <form class="search-box" id="searchForm">
+        <input type="search" id="searchInput" placeholder="Search herbal..." aria-label="Search herbal products" />
+        <button type="submit" aria-label="Search">&#8981;</button>
+      </form>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Primary Navigation">
+    <div class="main-nav-inner">
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="herbal.html" class="active" data-i18n="navHerbal">Herbal</a>
+      <a href="fragrance.html" data-i18n="navFragrance">Fragrance</a>
+      <a href="cosmetics.html" data-i18n="navCosmetics">Cosmetics</a>
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="admin/index.html" data-i18n="navAdmin">Admin</a>
+    </div>
+  </nav>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div>
+        <h1 data-i18n="pageTitle">Herbal Botanicals</h1>
+        <p data-i18n="pageSubtitle">Cold-pressed herbal oils, soothing balms, and plant-powered skin care ready for WhatsApp ordering.</p>
+      </div>
+      <div class="filter-pills">
+        <button class="pill-btn active" data-stock="all" data-i18n="filterAll">All</button>
+        <button class="pill-btn" data-stock="in" data-i18n="filterInStock">In Stock</button>
+        <button class="pill-btn" data-stock="out" data-i18n="filterOutStock">Out of Stock</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="band">
+    <div class="toolbar">
+      <div id="resultCount" style="font-size:0.86rem; color:var(--muted);"></div>
+    </div>
+    <div class="product-grid" id="herbalGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-col">
+        <h4 data-i18n="footerInfo">Essenza Info</h4>
+        <ul>
+          <li><a href="index.html" data-i18n="navHome">Home</a></li>
+          <li><a href="about.html" data-i18n="navAbout">About Essenza</a></li>
+          <li><a href="fragrance.html" data-i18n="navFragrance">Fragrance</a></li>
+          <li><a href="cosmetics.html" data-i18n="navCosmetics">Cosmetics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footerCollections">Collections</h4>
+        <ul>
+          <li><a href="herbal.html" data-i18n="pageTitle">Herbal Botanicals</a></li>
+          <li><a href="fragrance.html" data-i18n="fragSub">Eau de Parfum</a></li>
+          <li><a href="cosmetics.html" data-i18n="cosmSub">Lip &amp; Cheek Essentials</a></li>
+          <li><a href="admin/index.html" data-i18n="navAdmin">Studio Admin</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footerContact">Contact</h4>
+        <ul>
+          <li>WhatsApp: <a href="https://wa.me/923452728832" target="_blank" rel="noopener">+92 345 2728832</a></li>
+          <li data-i18n="publishedVia">Published via GitHub Actions</li>
+          <li data-i18n="locationLabel">Swat / Pakistan</li>
+        </ul>
+      </div>
+      <a href="index.html" class="brand-emblem" aria-label="Essenza">
+        <strong>e's</strong>
+        <span>essenza</span>
+      </a>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span data-i18n="copyright">Copyright &copy; 2026 Essenza. All rights reserved.</span>
+        <span>Static Catalog &bull; data/studio-content.json</span>
+      </div>
+    </div>
+  </footer>
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="cart-head">
+      <h3 data-i18n="bagTitle">Your Bag</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total-row">
+        <span data-i18n="totalLabel">Total</span>
+        <span id="cartTotal">PKR 0</span>
+      </div>
+      <button class="wa-btn" id="waCheckoutBtn" data-i18n="orderWhatsapp">Order on WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    const WHATSAPP_NUMBER = "923452728832";
+    const CONTENT_URL = "data/studio-content.json";
+    const USD_RATE = 278;
+
+    const I18N = {
+      en: {
+        bagLabel: "Bag",
+        bagTitle: "Your Bag",
+        searchPlaceholder: "Search herbal...",
+        navHome: "Home",
+        navHerbal: "Herbal",
+        navFragrance: "Fragrance",
+        navCosmetics: "Cosmetics",
+        navAbout: "About",
+        navAdmin: "Admin",
+        pageTitle: "Herbal Botanicals",
+        pageSubtitle: "Cold-pressed herbal oils, soothing balms, and plant-powered skin care ready for WhatsApp ordering.",
+        filterAll: "All",
+        filterInStock: "In Stock",
+        filterOutStock: "Out of Stock",
+        inStock: "In Stock",
+        outOfStock: "Out of Stock",
+        addToBag: "Add to Bag",
+        soldOut: "Sold Out",
+        emptyBag: "Your bag is empty.",
+        emptyCatalog: "No herbal products match this filter.",
+        totalLabel: "Total",
+        orderWhatsapp: "Order on WhatsApp",
+        footerInfo: "Essenza Info",
+        footerCollections: "Collections",
+        fragSub: "Eau de Parfum",
+        cosmSub: "Lip & Cheek Essentials",
+        footerContact: "Contact",
+        publishedVia: "Published via GitHub Actions",
+        locationLabel: "Swat / Pakistan",
+        copyright: "Copyright © 2026 Essenza. All rights reserved.",
+        itemsCount: "items"
+      },
+      ur: {
+        bagLabel: "بیگ",
+        bagTitle: "آپ کا بیگ",
+        searchPlaceholder: "ہربل تلاش کریں...",
+        navHome: "ہوم",
+        navHerbal: "ہربل",
+        navFragrance: "خوشبو",
+        navCosmetics: "کاسمیٹکس",
+        navAbout: "ہمارے بارے میں",
+        navAdmin: "ایڈمن",
+        pageTitle: "ہربل نباتات",
+        pageSubtitle: "کولڈ پریسڈ نباتاتی تیل، سکون بخش بامز اور قدرتی جلد کی دیکھ بھال — واٹس ایپ آرڈر کے لیے دستیاب۔",
+        filterAll: "سب",
+        filterInStock: "دستیاب",
+        filterOutStock: "ختم شدہ",
+        inStock: "دستیاب",
+        outOfStock: "ختم شدہ",
+        addToBag: "بیگ میں شامل کریں",
+        soldOut: "ختم شدہ",
+        emptyBag: "آپ کا بیگ خالی ہے۔",
+        emptyCatalog: "اس فلٹر کے مطابق کوئی ہربل پروڈکٹ نہیں ملی۔",
+        totalLabel: "کل رقم",
+        orderWhatsapp: "واٹس ایپ پر آرڈر کریں",
+        footerInfo: "ایسنزا معلومات",
+        footerCollections: "مجموعے",
+        fragSub: "او ڈی پرفیوم",
+        cosmSub: "ہونٹوں اور گالوں کے لیے",
+        footerContact: "رابطہ",
+        publishedVia: "گٹ ہب ایکشنز کے ذریعے شائع شدہ",
+        locationLabel: "سوات / پاکستان",
+        copyright: "© 2026 ایسنزا۔ جملہ حقوق محفوظ ہیں۔",
+        itemsCount: "آئٹمز"
+      }
+    };
+
+    const FALLBACK = {
+      products: [
+        { id: "herb-01", name: "Calm Sage Botanical Oil", category: "herbal", pricePKR: 2800, size: "30 ml", shape: "Dropper Bottle", inStock: true, description: "Lightweight cold-pressed botanical oil for daily hydration and calm.", images: [] },
+        { id: "herb-02", name: "Rosemary & Neem Scalp Balm", category: "herbal", pricePKR: 2200, size: "50 g", shape: "Amber Jar", inStock: true, description: "Soothing herbal balm formulated for scalp comfort and nourishment.", images: [] }
+      ]
+    };
+
+    let content = FALLBACK;
+    let lang = localStorage.getItem("essenza_lang") || "en";
+    let currency = localStorage.getItem("essenza_currency") || "PKR";
+    let cart = JSON.parse(localStorage.getItem("essenza_cart") || "[]");
+    let stockFilter = "all";
+    let searchQuery = "";
+    const activeThumb = {};
+
+    const langSelect = document.getElementById("langSelect");
+    const currencySelect = document.getElementById("currencySelect");
+    langSelect.value = lang;
+    currencySelect.value = currency;
+
+    function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+    function formatPrice(pkr) {
+      const n = Number(pkr) || 0;
+      if (currency === "USD") return `$${(n / USD_RATE).toFixed(2)}`;
+      return `PKR ${n.toLocaleString("en-PK")}`;
+    }
+
+    function applyLanguage() {
+      const isUr = lang === "ur";
+      document.documentElement.lang = isUr ? "ur" : "en";
+      document.documentElement.dir = isUr ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+    }
+
+    function saveCart() {
+      localStorage.setItem("essenza_cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(id) {
+      const items = (content.products || []).filter((p) => (p.category || "herbal") === "herbal");
+      const prod = items.find((p) => p.id === id);
+      if (!prod || prod.inStock === false) return;
+      const existing = cart.find((i) => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, pricePKR: prod.pricePKR, qty: 1 });
+      saveCart();
+      openCart();
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      saveCart();
+    }
+
+    function setThumb(prodId, idx) {
+      activeThumb[prodId] = idx;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const herbalItems = (content.products || [])
+        .filter((p) => (p.category || "herbal") === "herbal")
+        .filter((p) => {
+          const ok = p.inStock !== false;
+          if (stockFilter === "in" && !ok) return false;
+          if (stockFilter === "out" && ok) return false;
+          if (!q) return true;
+          return [p.name, p.description, p.size, p.shape].filter(Boolean).join(" ").toLowerCase().includes(q);
+        });
+
+      document.getElementById("resultCount").textContent = `${herbalItems.length} ${t("itemsCount")}`;
+      const grid = document.getElementById("herbalGrid");
+      if (!herbalItems.length) {
+        grid.innerHTML = `<p style="color:var(--muted);">${t("emptyCatalog")}</p>`;
+        return;
+      }
+
+      grid.innerHTML = herbalItems.map((p) => {
+        const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+        const idx = activeThumb[p.id] || 0;
+        const mainImg = imgs[idx] || imgs[0] || "";
+        const ok = p.inStock !== false;
+        const thumbsHtml = imgs.length > 1
+          ? `<div class="thumbs">${imgs.map((src, i) => `<button class="thumb-dot ${i === idx ? "active" : ""}" onclick="setThumb('${p.id}', ${i})"><img src="${src}" alt="" /></button>`).join("")}</div>`
+          : "";
+
+        return `
+          <article class="product-card">
+            <div class="product-media">${mainImg ? `<img src="${mainImg}" alt="${p.name}" />` : ""}</div>
+            ${thumbsHtml}
+            <div class="product-body">
+              <div class="product-meta">
+                <span>${t("navHerbal")}</span>
+                <span class="${ok ? "" : "stock-out"}">${ok ? t("inStock") : t("outOfStock")}</span>
+              </div>
+              <h3>${p.name}</h3>
+              <p class="product-desc">${p.description || ""}</p>
+              <div class="product-specs">${[p.size, p.shape].filter(Boolean).join(" • ")}</div>
+              <div class="product-foot">
+                <strong>${formatPrice(p.pricePKR)}</strong>
+                <button class="add-btn" ${ok ? "" : "disabled"} onclick="addToCart('${p.id}')">${ok ? t("addToBag") : t("soldOut")}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + (Number(i.qty) || 0), 0);
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">${t("emptyBag")}</p>`;
+        document.getElementById("cartTotal").textContent = formatPrice(0);
+        return;
+      }
+      let total = 0;
+      wrap.innerHTML = cart.map((i) => {
+        total += (Number(i.pricePKR) || 0) * i.qty;
+        return `<div class="cart-item"><div><div style="font-weight:500;font-size:0.9rem;">${i.name}</div><div style="font-size:0.78rem;color:var(--muted);">${formatPrice(i.pricePKR)}</div></div><div class="qty-controls"><button class="qty-btn" onclick="updateQty('${i.id}', -1)">-</button><span>${i.qty}</span><button class="qty-btn" onclick="updateQty('${i.id}', 1)">+</button></div></div>`;
+      }).join("");
+      document.getElementById("cartTotal").textContent = formatPrice(total);
+    }
+
+    function openCart() { document.getElementById("cartOverlay").classList.add("open"); document.getElementById("cartDrawer").classList.add("open"); }
+    function closeCart() { document.getElementById("cartOverlay").classList.remove("open"); document.getElementById("cartDrawer").classList.remove("open"); }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("cartOverlay").addEventListener("click", closeCart);
+
+    document.querySelectorAll(".pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        stockFilter = btn.dataset.stock;
+        renderProducts();
+      });
+    });
+
+    langSelect.addEventListener("change", (e) => { lang = e.target.value; localStorage.setItem("essenza_lang", lang); applyLanguage(); renderProducts(); renderCart(); });
+    currencySelect.addEventListener("change", (e) => { currency = e.target.value; localStorage.setItem("essenza_currency", currency); renderProducts(); renderCart(); });
+    document.getElementById("searchForm").addEventListener("submit", (e) => { e.preventDefault(); searchQuery = document.getElementById("searchInput").value || ""; renderProducts(); });
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value || ""; renderProducts(); });
+
+    document.getElementById("waCheckoutBtn").addEventListener("click", () => {
+      if (!cart.length) return;
+      let total = 0;
+      const lines = cart.map((i) => { total += (Number(i.pricePKR) || 0) * i.qty; return `• ${i.name} x${i.qty} — ${formatPrice(i.pricePKR * i.qty)}`; });
+      const msg = `Hello Essenza, I would like to order:\n\n${lines.join("\n")}\n\nTotal: ${formatPrice(total)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    (async () => {
+      applyLanguage();
+      try {
+        const res = await fetch(`${CONTENT_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) { const json = await res.json(); if (json && typeof json === "object") content = { ...FALLBACK, ...json }; }
+      } catch (_) {}
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
