@@ -3,569 +3,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Essenza — The Essence of Life</title>
-  <meta name="description" content="Essenza clean skincare, herbal botanicals, fine fragrance, and cosmetics." />
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>Essenza — Natural Glow &amp; Botanical Atelier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f4f6f4;
-      --sage-banner: #cfd9d1;
+      --warm: #e6dfd5;
+      --sand: #d8cfc3;
       --ink: #171918;
-      --charcoal: #1f2321;
-      --muted: #5c635f;
-      --sage: #6d7f71;
-      --sage-dark: #4f5f53;
-      --line: #e2e6e2;
+      --charcoal: #121413;
+      --muted: #585b57;
+      --line: #e5e2dc;
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --urdu: "Noto Nastaliq Urdu", "Noto Sans Arabic", serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--sans);
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    html[dir="rtl"] body {
-      font-family: var(--urdu), var(--sans);
-      line-height: 2.1;
-    }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.5; }
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+    button, input, select { font-family: inherit; }
 
-    /* Layer 1: Top Utility Header */
-    .utility-header {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 18px 24px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px;
-    }
-    .utility-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .switcher-select {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      font-family: var(--sans);
-    }
-    .brand-emblem {
-      width: 78px;
-      height: 78px;
-      border: 1.5px solid var(--ink);
-      border-radius: 50%;
+    /* Top Announcement Strip */
+    .announce-bar {
+      background: var(--charcoal);
+      color: #f3f2ef;
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      padding: 8px 24px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      font-family: var(--serif);
-      line-height: 1;
-      position: relative;
-    }
-    .brand-emblem::after {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border: 1px solid rgba(23, 25, 24, 0.25);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .brand-emblem strong { font-size: 1.65rem; font-weight: 500; font-style: italic; }
-    .brand-emblem span { font-size: 0.55rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 2px; }
-
-    .utility-right {
-      display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
+      gap: 22px;
       flex-wrap: wrap;
     }
-    .bag-pill {
-      background: var(--ink);
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 6px 10px;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      font-family: var(--sans);
-    }
-    .search-box {
-      display: flex;
-      border: 1px solid var(--line);
+    .announce-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .announce-mobile { display: none; }
+
+    /* Main Header */
+    .site-header {
       background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand-wordmark {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.8rem;
+      color: var(--ink);
+      flex-wrap: wrap;
+    }
+    .nav-links a { white-space: nowrap; padding: 4px 0; border-bottom: 1px solid transparent; }
+    .nav-links a:hover, .nav-links a.active { border-bottom-color: var(--ink); }
+
+    .header-tools { display: flex; align-items: center; gap: 12px; }
+    .search-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #c9c5be;
+      padding: 3px 4px;
+      font-size: 0.8rem;
     }
     .search-box input {
       border: none;
       outline: none;
-      padding: 6px 10px;
+      background: transparent;
+      width: 118px;
       font-size: 0.8rem;
-      width: 150px;
       color: var(--ink);
-      font-family: inherit;
     }
-    .search-box button {
-      border: none;
-      background: var(--surface);
-      padding: 0 10px;
-      font-size: 0.8rem;
+    .mini-select {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.74rem;
+      padding: 4px 7px;
       cursor: pointer;
     }
-
-    /* Layer 2: Full-Width Dark Nav Bar */
-    .main-nav { background: var(--charcoal); color: #fff; }
-    .main-nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
+    .icon-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--ink);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .main-nav a {
+      padding: 4px;
       font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      padding: 12px 16px;
-      color: #e6eae7;
-      transition: background 0.15s ease, color 0.15s ease;
     }
-    .main-nav a:hover,
-    .main-nav a.active {
-      background: #fff;
-      color: var(--ink);
-      font-weight: 500;
+    .count-badge {
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.62rem;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
     }
+    .burger-btn { display: none; background: transparent; border: none; font-size: 1.2rem; cursor: pointer; }
+    .mobile-left-icons { display: none; align-items: center; gap: 10px; }
 
-    /* Layer 3: Full-Bleed Sage Hero Banner */
-    .hero-banner {
+    /* Hero Banner */
+    .hero {
       position: relative;
-      background: var(--sage-banner);
-      min-height: 410px;
+      max-width: 1380px;
+      margin: 0 auto;
+      min-height: 540px;
+      background: linear-gradient(90deg, rgba(235, 229, 220, 0.92) 0%, rgba(235, 229, 220, 0.48) 48%, rgba(235, 229, 220, 0.12) 100%), var(--warm);
       overflow: hidden;
       display: flex;
       align-items: center;
     }
-    .hero-bg-img {
+    .hero-media {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.35;
+      object-position: center;
+      z-index: 0;
     }
-    .hero-content {
+    .hero-scrim {
       position: relative;
-      z-index: 2;
-      max-width: 1200px;
+      z-index: 1;
       width: 100%;
-      margin: 0 auto;
-      padding: 56px 24px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
+      padding: 64px 56px;
+      background: linear-gradient(90deg, rgba(240, 235, 227, 0.88) 0%, rgba(240, 235, 227, 0.56) 44%, rgba(240, 235, 227, 0) 78%);
     }
+    .hero-copy { max-width: 440px; }
     .hero-copy h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .hero-copy p {
-      font-size: 0.96rem;
-      color: #2b322d;
-      max-width: 480px;
-      margin-bottom: 22px;
-    }
-    .btn-dark {
-      display: inline-block;
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 20px;
-      font-size: 0.8rem;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4.1vw, 3.65rem);
+      line-height: 1.04;
       font-weight: 500;
-      letter-spacing: 0.04em;
-    }
-    .btn-dark:hover { background: var(--sage-dark); }
-    .hero-showcase {
-      justify-self: end;
-      width: 100%;
-      max-width: 390px;
-      aspect-ratio: 4 / 3;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(23, 25, 24, 0.14);
-      overflow: hidden;
-    }
-    .hero-showcase img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Layer 4 & 5: Grids */
-    .band { max-width: 1200px; margin: 0 auto; padding: 52px 24px; }
-    .band-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 22px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .band-head h2 { font-family: var(--serif); font-size: 1.9rem; font-weight: 500; }
-    html[dir="rtl"] .band-head h2 { font-family: var(--urdu), var(--serif); }
-    .band-head span { font-size: 0.84rem; color: var(--muted); }
-
-    .three-grid, .display-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .feature-card {
-      position: relative;
-      aspect-ratio: 16 / 11;
-      background: var(--surface);
-      overflow: hidden;
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: flex-end;
-    }
-    .feature-card img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.66);
-    }
-    .feature-overlay {
-      position: relative;
-      z-index: 2;
-      padding: 20px;
-      color: #fff;
-      width: 100%;
-      background: linear-gradient(to top, rgba(23, 25, 24, 0.78), transparent);
-    }
-    .feature-overlay h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 10px; }
-    .feature-btn {
-      display: inline-block;
-      background: var(--ink);
-      color: #fff;
-      font-size: 0.74rem;
-      padding: 6px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .display-card { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; }
-    .display-img { aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; }
-    .display-img img { width: 100%; height: 100%; object-fit: cover; }
-    .display-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
-    .display-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--sage-dark);
-    }
-    .display-body h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
-    html[dir="rtl"] .display-body h3 { font-family: var(--urdu), var(--serif); }
-    .display-body p { font-size: 0.86rem; color: var(--muted); }
-    .display-foot {
-      margin-top: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-    }
-    .display-link {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: var(--ink);
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 2px;
+      margin-bottom: 12px;
     }
+    .hero-copy h1 em { font-style: italic; font-weight: 500; }
+    .hero-copy p {
+      font-size: 0.95rem;
+      color: #2f3330;
+      margin-bottom: 22px;
+      max-width: 360px;
+    }
+    .cta-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--charcoal);
+      color: #ffffff;
+      padding: 12px 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid var(--charcoal);
+      cursor: pointer;
+    }
+    .cta-dark:hover { background: #262b28; }
 
-    /* Layer 6: Footer */
-    .site-footer { border-top: 1px solid var(--line); background: var(--bg); margin-top: 24px; }
-    .footer-main {
-      max-width: 1200px;
+    /* Editorial Strip Row */
+    .strip-section {
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 46px 24px 34px;
+      padding: 46px 28px 64px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr) auto;
+      grid-template-columns: 270px 1fr;
       gap: 32px;
-      align-items: start;
+      align-items: center;
     }
-    .footer-col h4 { font-size: 0.86rem; font-weight: 600; margin-bottom: 12px; color: var(--ink); }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .footer-col a, .footer-col li { font-size: 0.82rem; color: var(--muted); }
-    .footer-col a:hover { color: var(--ink); }
-    .footer-bottom { border-top: 1px solid var(--line); }
-    .footer-bottom-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      color: var(--muted);
-      flex-wrap: wrap;
-      gap: 10px;
+    .strip-intro h2 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      line-height: 1.12;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .strip-wrap { position: relative; }
+    .strip-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 42px) / 4);
+      gap: 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .strip-track::-webkit-scrollbar { display: none; }
+    .strip-card { display: flex; flex-direction: column; gap: 8px; }
+    .strip-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--warm);
+    }
+    .strip-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .strip-title { font-size: 0.82rem; color: var(--ink); font-weight: 500; }
+    .strip-price { font-size: 0.76rem; color: var(--muted); }
+    .strip-next {
+      position: absolute;
+      right: 12px;
+      top: 42%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    @media (max-width: 900px) {
-      .utility-header { grid-template-columns: 1fr; justify-items: center; }
-      .utility-left, .utility-right { justify-content: center; }
-      .hero-content { grid-template-columns: 1fr; }
-      .hero-showcase { justify-self: stretch; max-width: 100%; }
-      .three-grid, .display-grid { grid-template-columns: 1fr 1fr; }
-      .footer-main { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 600px) {
-      .three-grid, .display-grid, .footer-main { grid-template-columns: 1fr; }
+    html[dir="rtl"] body { font-family: var(--urdu), var(--sans); }
+    html[dir="rtl"] .hero-scrim { background: linear-gradient(270deg, rgba(240, 235, 227, 0.88) 0%, rgba(240, 235, 227, 0.56) 44%, rgba(240, 235, 227, 0) 78%); }
+    html[dir="rtl"] .strip-pill { left: auto; right: 10px; }
+    html[dir="rtl"] .strip-next { right: auto; left: 12px; }
+
+    @media (max-width: 980px) {
+      .nav-links, .search-box, .header-tools .mini-select, .header-tools .desktop-only { display: none; }
+      .announce-desktop { display: none; }
+      .announce-mobile { display: inline-flex; }
+      .burger-btn, .mobile-left-icons { display: inline-flex; }
+      .header-inner { padding: 12px 16px; }
+      .brand-wordmark { font-size: 1.15rem; letter-spacing: 0.1em; }
+
+      .hero { min-height: auto; background: var(--bg); display: block; }
+      .hero-media { position: relative; height: 280px; }
+      .hero-scrim { position: static; background: var(--bg); padding: 26px 20px 16px; }
+      .hero-copy { max-width: 100%; }
+      .hero-copy h1 { font-size: 2.35rem; }
+
+      .strip-section { grid-template-columns: 1fr; padding: 20px 20px 48px; gap: 18px; }
+      .strip-intro h2 { font-size: 1.45rem; margin-bottom: 12px; }
+      .strip-track { grid-auto-columns: 44%; }
+      .strip-next { display: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Layer 1: Utility Header -->
-  <header class="utility-header">
-    <div class="utility-left">
-      <select id="langSelect" class="switcher-select" aria-label="Language">
-        <option value="en">EN</option>
-        <option value="ur">اردو</option>
-      </select>
-      <select id="currencySelect" class="switcher-select" aria-label="Currency">
-        <option value="PKR">PKR</option>
-        <option value="USD">USD</option>
-      </select>
-    </div>
+  <div class="announce-bar" role="region" aria-label="Announcements">
+    <span class="announce-item announce-desktop">Pure Botanical Formulations</span>
+    <span class="announce-item announce-desktop">Free Shipping in Pakistan</span>
+    <span class="announce-item announce-desktop">Reviews 4.9 ★★★★★</span>
+    <span class="announce-item announce-desktop">Sourced from Swat</span>
+    <span class="announce-item announce-desktop">International Delivery</span>
+    <span class="announce-item announce-mobile">Reviews 4.9 ★★★★★ · Free Shipping</span>
+  </div>
 
-    <a href="index.html" class="brand-emblem" aria-label="Essenza Home">
-      <strong>e's</strong>
-      <span>essenza</span>
-    </a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="mobile-left-icons">
+        <button class="burger-btn" id="mobileMenuBtn" type="button" aria-label="Menu">☰</button>
+        <button class="icon-btn" id="mobileSavedBtn" type="button" aria-label="Saved">♡</button>
+      </div>
 
-    <div class="utility-right">
-      <a href="herbal.html" class="bag-pill" id="bagLink">
-        <span data-i18n="bagLabel">Bag</span>: <span id="bagCount">0</span>
-      </a>
-      <form class="search-box" id="searchForm">
-        <input type="search" id="searchInput" placeholder="Search display..." aria-label="Search Essenza items" />
-        <button type="submit" aria-label="Search">&#8981;</button>
-      </form>
+      <a href="index.html" class="brand-wordmark" id="brandWordmark">ESSENZA</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="herbal.html" class="active" data-i18n="navSkincare">Skincare</a>
+        <a href="herbal.html" data-i18n="navHerbal">Herbal Botanicals</a>
+        <a href="cosmetics.html" data-i18n="navFaceWash">Face Wash</a>
+        <a href="cosmetics.html" data-i18n="navCreams">Creams</a>
+        <a href="fragrance.html" data-i18n="navFragrance">Fragrance</a>
+        <a href="herbal.html#new" data-i18n="navNew">New Arrivals</a>
+        <a href="about.html" data-i18n="navStory">Our Story</a>
+        <a href="admin/index.html" data-i18n="navAdmin">Studio Admin</a>
+      </nav>
+
+      <div class="header-tools">
+        <form class="search-box" id="searchForm">
+          <input id="searchInput" type="search" placeholder="Search" aria-label="Search Essenza" />
+          <span>⌕</span>
+        </form>
+        <select id="currencySelect" class="mini-select" aria-label="Currency">
+          <option value="PKR">PKR</option>
+          <option value="USD">USD</option>
+        </select>
+        <select id="langSelect" class="mini-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ur">اردو</option>
+        </select>
+        <button class="icon-btn desktop-only" id="savedBtn" type="button" aria-label="Saved">♡</button>
+        <a class="icon-btn" href="herbal.html" aria-label="Bag">
+          <span>👜</span>
+          <span class="count-badge" id="bagCount">0</span>
+        </a>
+      </div>
     </div>
   </header>
-
-  <!-- Layer 2: Navigation Strip -->
-  <nav class="main-nav" aria-label="Primary Navigation">
-    <div class="main-nav-inner">
-      <a href="index.html" class="active" data-i18n="navHome">Home</a>
-      <a href="herbal.html" data-i18n="navHerbal">Herbal</a>
-      <a href="fragrance.html" data-i18n="navFragrance">Fragrance</a>
-      <a href="cosmetics.html" data-i18n="navCosmetics">Cosmetics</a>
-      <a href="about.html" data-i18n="navAbout">About</a>
-      <a href="admin/index.html" data-i18n="navAdmin">Admin</a>
-    </div>
-  </nav>
-
-  <!-- Layer 3: Full-Bleed Hero Banner -->
-  <section class="hero-banner">
-    <img id="heroBgImg" class="hero-bg-img" src="" alt="" />
-    <div class="hero-content">
-      <div class="hero-copy">
-        <h1 id="heroTitle">Essenza — the essence of life.</h1>
-        <p id="heroSubtitle">
-          Curated herbal formulations, fine fragrances, and clean cosmetics presented for showcase and discovery.
-        </p>
-        <a href="#showcase" class="btn-dark" data-i18n="viewProducts">View Products</a>
-      </div>
-      <div class="hero-showcase" id="heroShowcase"></div>
-    </div>
-  </section>
-
-  <!-- Layer 4: 3-Column Collection Cards -->
-  <section class="band">
-    <div class="three-grid">
-      <a href="herbal.html" class="feature-card">
-        <img src="assets/gallery/herbal-1.jpg" alt="Herbal Botanicals" onerror="this.style.display='none'" />
-        <div class="feature-overlay">
-          <h3 data-i18n="catHerbal">Herbal Botanicals</h3>
-          <span class="feature-btn" data-i18n="exploreLine">Explore Line</span>
+  <main>
+    <section class="hero" aria-label="Featured Collection">
+      <img
+        id="heroMedia"
+        class="hero-media"
+        src="assets/gallery/hudson-valley.jpg"
+        alt="Essenza Hudson Valley Parfum and Radiance Whitening Cream"
+      />
+      <div class="hero-scrim">
+        <div class="hero-copy">
+          <h1 id="heroTitle">This is your natural glow.<br /><em>Indulge It.</em></h1>
+          <p id="heroSubtitle">Crafted with pure botanical extracts &amp; premium oils.</p>
+          <a href="herbal.html" class="cta-dark" id="heroCta">
+            <span data-i18n="discoverMore">Discover More</span>
+            <span aria-hidden="true">›</span>
+          </a>
         </div>
-      </a>
-      <a href="fragrance.html" class="feature-card">
-        <img src="assets/gallery/frag-1.jpg" alt="Fine Fragrance" onerror="this.style.display='none'" />
-        <div class="feature-overlay">
-          <h3 data-i18n="catFragrance">Fine Fragrance</h3>
-          <span class="feature-btn" data-i18n="exploreLine">Explore Line</span>
-        </div>
-      </a>
-      <a href="cosmetics.html" class="feature-card">
-        <img src="assets/gallery/cosm-1.jpg" alt="Clean Cosmetics" onerror="this.style.display='none'" />
-        <div class="feature-overlay">
-          <h3 data-i18n="catCosmetics">Clean Cosmetics</h3>
-          <span class="feature-btn" data-i18n="viewCatalog">View Catalog</span>
-        </div>
-      </a>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <!-- Layer 5: Display-Only Product Showcase -->
-  <section class="band" id="showcase">
-    <div class="band-head">
-      <h2 data-i18n="showcaseTitle">Collection Showcase</h2>
-      <span data-i18n="showcaseNote">Display only — select a category page to inquire or order.</span>
-    </div>
-    <div class="display-grid" id="displayGrid"></div>
-  </section>
+    <section class="strip-section" id="bestsellers" aria-label="Editorial Bestsellers">
+      <div class="strip-intro">
+        <h2 id="stripHeading">Thoughtfully designed.<br />Sustainably made.<br />Purpose-built.</h2>
+        <a href="cosmetics.html" class="cta-dark" id="stripCta">
+          <span data-i18n="shopBestsellers">Shop Bestsellers</span>
+          <span aria-hidden="true">›</span>
+        </a>
+      </div>
 
-  <!-- Layer 6: Footer -->
-  <footer class="site-footer">
-    <div class="footer-main">
-      <div class="footer-col">
-        <h4 data-i18n="footerInfo">Essenza Info</h4>
-        <ul>
-          <li><a href="about.html" data-i18n="navAbout">About Essenza</a></li>
-          <li><a href="herbal.html" data-i18n="catHerbal">Herbal Range</a></li>
-          <li><a href="fragrance.html" data-i18n="catFragrance">Fragrance Notes</a></li>
-          <li><a href="cosmetics.html" data-i18n="catCosmetics">Cosmetics Index</a></li>
-        </ul>
+      <div class="strip-wrap">
+        <div class="strip-track" id="stripTrack"></div>
+        <button class="strip-next" id="stripNextBtn" type="button" aria-label="Scroll products">›</button>
       </div>
-      <div class="footer-col">
-        <h4 data-i18n="footerCollections">Collections</h4>
-        <ul>
-          <li><a href="herbal.html" data-i18n="herbalSub">Botanical Oils &amp; Balms</a></li>
-          <li><a href="fragrance.html" data-i18n="fragSub">Eau de Parfum</a></li>
-          <li><a href="cosmetics.html" data-i18n="cosmSub">Lip &amp; Cheek Essentials</a></li>
-          <li><a href="admin/index.html" data-i18n="navAdmin">Studio Admin</a></li>
-        </ul>
+    </section>
+  </main>
+
+  <aside id="mobileNavDrawer" style="display:none; position:fixed; inset:0; background:rgba(18,20,19,0.55); z-index:60;">
+    <div style="width:280px; max-width:85vw; height:100%; background:#fff; padding:22px; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:12px;">
+        <strong style="font-family:var(--serif); letter-spacing:0.12em;">ESSENZA</strong>
+        <button id="closeMobileMenuBtn" type="button" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">✕</button>
       </div>
-      <div class="footer-col">
-        <h4 data-i18n="footerContact">Contact</h4>
-        <ul>
-          <li>WhatsApp: <a href="https://wa.me/923452728832" target="_blank" rel="noopener">+92 345 2728832</a></li>
-          <li data-i18n="publishedVia">Published via GitHub Actions</li>
-          <li data-i18n="locationLabel">Swat / Pakistan</li>
-        </ul>
+      <a href="herbal.html">Skincare</a>
+      <a href="herbal.html">Herbal Botanicals</a>
+      <a href="cosmetics.html">Face Wash</a>
+      <a href="cosmetics.html">Creams</a>
+      <a href="fragrance.html">Fragrance</a>
+      <a href="herbal.html#new">New Arrivals</a>
+      <a href="about.html">Our Story</a>
+      <a href="admin/index.html">Studio Admin</a>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <select id="mobileCurrencySelect" class="mini-select" aria-label="Currency">
+          <option value="PKR">PKR</option>
+          <option value="USD">USD</option>
+        </select>
+        <select id="mobileLangSelect" class="mini-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ur">اردو</option>
+        </select>
       </div>
-      <a href="index.html" class="brand-emblem" aria-label="Essenza">
-        <strong>e's</strong>
-        <span>essenza</span>
-      </a>
     </div>
-    <div class="footer-bottom">
-      <div class="footer-bottom-inner">
-        <span data-i18n="copyright">Copyright &copy; 2026 Essenza. All rights reserved.</span>
-        <span>Static Showcase &bull; data/studio-content.json</span>
+  </aside>
+
+  <footer style="border-top:1px solid var(--line); background:#fff; padding:28px;">
+    <div style="max-width:1380px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; font-size:0.8rem; color:var(--muted);">
+      <div>
+        <strong style="color:var(--ink);">ESSENZA</strong> · <span data-i18n="displayNote">Display showcase — select a category page to order via WhatsApp (+92 345 2728832).</span>
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="herbal.html">Herbal</a>
+        <a href="fragrance.html">Fragrance</a>
+        <a href="cosmetics.html">Cosmetics</a>
+        <a href="about.html">About</a>
+        <a href="admin/index.html">Admin</a>
       </div>
     </div>
   </footer>
   <script>
     const CONTENT_URL = "data/studio-content.json";
-    const USD_RATE = 278;
+    const DEFAULT_USD_RATE = 278;
 
     const I18N = {
       en: {
-        bagLabel: "Bag",
-        searchPlaceholder: "Search display...",
-        navHome: "Home",
-        navHerbal: "Herbal",
+        navSkincare: "Skincare",
+        navHerbal: "Herbal Botanicals",
+        navFaceWash: "Face Wash",
+        navCreams: "Creams",
         navFragrance: "Fragrance",
-        navCosmetics: "Cosmetics",
-        navAbout: "About",
-        navAdmin: "Admin",
-        heroTitle: "Essenza — the essence of life.",
-        heroSubtitle: "Curated herbal formulations, fine fragrances, and clean cosmetics presented for showcase and discovery.",
-        viewProducts: "View Products",
-        catHerbal: "Herbal Botanicals",
-        catFragrance: "Fine Fragrance",
-        catCosmetics: "Clean Cosmetics",
-        exploreLine: "Explore Line",
-        viewCatalog: "View Catalog",
-        showcaseTitle: "Collection Showcase",
-        showcaseNote: "Display only — select a category page to inquire or order.",
-        footerInfo: "Essenza Info",
-        footerCollections: "Collections",
-        herbalSub: "Botanical Oils & Balms",
-        fragSub: "Eau de Parfum",
-        cosmSub: "Lip & Cheek Essentials",
-        footerContact: "Contact",
-        publishedVia: "Published via GitHub Actions",
-        locationLabel: "Swat / Pakistan",
-        copyright: "Copyright © 2026 Essenza. All rights reserved.",
-        archive: "Archive",
-        display: "Display",
-        viewIn: "View in",
-        emptySearch: "No matching display items found."
+        navNew: "New Arrivals",
+        navStory: "Our Story",
+        navAdmin: "Studio Admin",
+        discoverMore: "Discover More",
+        shopBestsellers: "Shop Bestsellers",
+        displayNote: "Display showcase — select a category page to order via WhatsApp (+92 345 2728832).",
+        searchPlaceholder: "Search",
+        heroTitleHtml: "This is your natural glow.<br /><em>Indulge It.</em>",
+        heroSubtitle: "Crafted with pure botanical extracts & premium oils.",
+        stripHeadingHtml: "Thoughtfully designed.<br />Sustainably made.<br />Purpose-built.",
+        emptySearch: "No matching items found."
       },
       ur: {
-        bagLabel: "بیگ",
-        searchPlaceholder: "ڈسپلے تلاش کریں...",
-        navHome: "ہوم",
-        navHerbal: "ہربل",
+        navSkincare: "اسکن کیئر",
+        navHerbal: "ہربل نباتات",
+        navFaceWash: "فیس واش",
+        navCreams: "کریمس",
         navFragrance: "خوشبو",
-        navCosmetics: "کاسمیٹکس",
-        navAbout: "ہمارے بارے میں",
-        navAdmin: "ایڈمن",
-        heroTitle: "ایسنزا — زندگی کا جوہر۔",
-        heroSubtitle: "منتخب ہربل فارمولے، نایاب خوشبوئیں اور صاف کاسمیٹکس — نمائش اور دریافت کے لیے۔",
-        viewProducts: "مصنوعات دیکھیں",
-        catHerbal: "ہربل نباتات",
-        catFragrance: "عمدہ خوشبو",
-        catCosmetics: "صاف کاسمیٹکس",
-        exploreLine: "سیریز دیکھیں",
-        viewCatalog: "کیٹلاگ دیکھیں",
-        showcaseTitle: "مجموعے کی نمائش",
-        showcaseNote: "صرف نمائش کے لیے — تفصیل یا آرڈر کے لیے متعلقہ صفحہ منتخب کریں۔",
-        footerInfo: "ایسنزا معلومات",
-        footerCollections: "مجموعے",
-        herbalSub: "نباتاتی تیل اور بامز",
-        fragSub: "او ڈی پرفیوم",
-        cosmSub: "ہونٹوں اور گالوں کے لیے",
-        footerContact: "رابطہ",
-        publishedVia: "گٹ ہب ایکشنز کے ذریعے شائع شدہ",
-        locationLabel: "سوات / پاکستان",
-        copyright: "© 2026 ایسنزا۔ جملہ حقوق محفوظ ہیں۔",
-        archive: "آرکائیو",
-        display: "نمائش",
-        viewIn: "دیکھیں:",
+        navNew: "نئی آمد",
+        navStory: "ہماری کہانی",
+        navAdmin: "اسٹوڈیو ایڈمن",
+        discoverMore: "مزید دیکھیں",
+        shopBestsellers: "مقبول مصنوعات",
+        displayNote: "صرف نمائش — واٹس ایپ (+92 345 2728832) سے آرڈر کے لیے کیٹیگری صفحہ منتخب کریں۔",
+        searchPlaceholder: "تلاش کریں",
+        heroTitleHtml: "یہ آپ کی قدرتی چمک ہے۔<br /><em>اسے اپنائیں۔</em>",
+        heroSubtitle: "خالص نباتاتی عرق اور بہترین تیلوں سے تیار کردہ۔",
+        stripHeadingHtml: "سوچ سمجھ کر ڈیزائن۔<br />پائیدار تیاری۔<br />با مقصد۔",
         emptySearch: "کوئی مماثل آئٹم نہیں ملا۔"
       }
     };
 
-    const FALLBACK = {
-      heroTitle: I18N.en.heroTitle,
-      heroSubtitle: I18N.en.heroSubtitle,
-      heroImage: "",
-      products: [
-        { id: "h1", name: "Calm Sage Botanical Oil", category: "herbal", pricePKR: 2800, size: "30 ml", shape: "Dropper Bottle", inStock: true, description: "Cold-pressed botanical oil for calm hydration.", images: [] },
-        { id: "f1", name: "Linen & Cedar EDP", category: "fragrance", pricePKR: 4500, size: "50 ml", shape: "Glass Flacon", inStock: true, description: "Clean botanical woods and soft musk.", images: [] },
-        { id: "c1", name: "Dew Tint Lip & Cheek", category: "cosmetics", pricePKR: 1950, size: "12 g", shape: "Minimal Jar", inStock: true, description: "Sheer nourishing tint for everyday wear.", images: [] }
-      ]
+    const FALLBACK_PRODUCTS = [
+      {
+        id: "radiance-cream-30",
+        name: "Radiance Whitening Cream — 30ml",
+        nameUr: "ریڈیئنس وائٹننگ کریم — 30 ملی لیٹر",
+        category: "cosmetics",
+        page: "cosmetics.html",
+        badge: "Natural Botanical",
+        badgeUr: "قدرتی نباتاتی",
+        pricePKR: 2850,
+        images: ["assets/gallery/radiance-cream.jpg"]
+      },
+      {
+        id: "vit-c-wash-100",
+        name: "Vitamin C Face Wash — 100ml",
+        nameUr: "وٹامن سی فیس واش — 100 ملی لیٹر",
+        category: "herbal",
+        page: "herbal.html",
+        badge: "Citrus Extract",
+        badgeUr: "سٹرس عرق",
+        pricePKR: 1650,
+        images: ["assets/gallery/vit-c-wash.jpg"]
+      },
+      {
+        id: "rice-wash-100",
+        name: "Rice Facewash — 100ml",
+        nameUr: "رائس فیس واش — 100 ملی لیٹر",
+        category: "cosmetics",
+        page: "cosmetics.html",
+        badge: "Brightening Booster",
+        badgeUr: "چمک بڑھانے والا",
+        pricePKR: 1750,
+        images: ["assets/gallery/rice-wash.jpg"]
+      },
+      {
+        id: "hudson-valley-50",
+        name: "Hudson Valley Parfum — 50ml",
+        nameUr: "ہڈسن ویلی پرفیوم — 50 ملی لیٹر",
+        category: "fragrance",
+        page: "fragrance.html",
+        badge: "Signature Scent",
+        badgeUr: "خاص خوشبو",
+        pricePKR: 5400,
+        images: ["assets/gallery/hudson-valley.jpg"]
+      }
+    ];
+
+    let state = {
+      brandName: "ESSENZA",
+      usdRate: DEFAULT_USD_RATE,
+      heroImage: "assets/gallery/hudson-valley.jpg",
+      heroTitle: "",
+      heroSubtitle: "",
+      products: FALLBACK_PRODUCTS
     };
 
-    let data = FALLBACK;
     let lang = localStorage.getItem("essenza_lang") || "en";
     let currency = localStorage.getItem("essenza_currency") || "PKR";
-    let searchQuery = "";
+    let query = "";
 
     const langSelect = document.getElementById("langSelect");
     const currencySelect = document.getElementById("currencySelect");
-    langSelect.value = lang;
-    currencySelect.value = currency;
+    const mobileLangSelect = document.getElementById("mobileLangSelect");
+    const mobileCurrencySelect = document.getElementById("mobileCurrencySelect");
+    const searchInput = document.getElementById("searchInput");
 
     function t(key) {
       return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
@@ -573,11 +526,12 @@
 
     function formatPrice(pkr) {
       const n = Number(pkr) || 0;
-      if (currency === "USD") return `$${(n / USD_RATE).toFixed(2)}`;
+      const rate = Number(state.usdRate) || DEFAULT_USD_RATE;
+      if (currency === "USD") return `$${(n / rate).toFixed(2)}`;
       return `PKR ${n.toLocaleString("en-PK")}`;
     }
 
-    function categoryPage(cat) {
+    function targetPage(cat) {
       if (cat === "fragrance") return "fragrance.html";
       if (cat === "cosmetics") return "cosmetics.html";
       return "herbal.html";
@@ -592,7 +546,7 @@
       }
     }
 
-    function applyLanguage() {
+    function applyLocale() {
       const isUr = lang === "ur";
       document.documentElement.lang = isUr ? "ur" : "en";
       document.documentElement.dir = isUr ? "rtl" : "ltr";
@@ -600,99 +554,122 @@
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         el.textContent = t(el.dataset.i18n);
       });
-      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+      searchInput.placeholder = t("searchPlaceholder");
 
-      document.getElementById("heroTitle").textContent =
-        isUr ? t("heroTitle") : (data.heroTitle || FALLBACK.heroTitle);
-      document.getElementById("heroSubtitle").textContent =
-        isUr ? t("heroSubtitle") : (data.heroSubtitle || FALLBACK.heroSubtitle);
-    }
+      document.getElementById("brandWordmark").textContent = state.brandName || "ESSENZA";
+      document.getElementById("heroTitle").innerHTML = isUr
+        ? t("heroTitleHtml")
+        : (state.heroTitle ? state.heroTitle : t("heroTitleHtml"));
+      document.getElementById("heroSubtitle").textContent = isUr
+        ? t("heroSubtitle")
+        : (state.heroSubtitle || t("heroSubtitle"));
+      document.getElementById("stripHeading").innerHTML = t("stripHeadingHtml");
 
-    function renderHero() {
-      const heroImg = data.heroImage || "";
-      if (heroImg) {
-        document.getElementById("heroBgImg").src = heroImg;
-        document.getElementById("heroShowcase").innerHTML = `<img src="${heroImg}" alt="Essenza Featured" />`;
+      if (state.heroImage) {
+        document.getElementById("heroMedia").src = state.heroImage;
       }
-      applyLanguage();
+
+      langSelect.value = lang;
+      mobileLangSelect.value = lang;
+      currencySelect.value = currency;
+      mobileCurrencySelect.value = currency;
     }
 
-    function renderDisplayGrid() {
-      const q = searchQuery.trim().toLowerCase();
-      const items = (data.products || []).filter((p) => {
+    function renderStrip() {
+      const track = document.getElementById("stripTrack");
+      const q = query.trim().toLowerCase();
+      const source = Array.isArray(state.products) && state.products.length ? state.products : FALLBACK_PRODUCTS;
+
+      const items = source.filter((p) => {
         if (!q) return true;
-        return [p.name, p.category, p.description, p.size, p.shape]
+        return [p.name, p.nameUr, p.category, p.badge, p.badgeUr, p.description]
           .filter(Boolean)
           .join(" ")
           .toLowerCase()
           .includes(q);
       });
 
-      const grid = document.getElementById("displayGrid");
       if (!items.length) {
-        grid.innerHTML = `<p style="color:var(--muted);">${t("emptySearch")}</p>`;
+        track.innerHTML = `<p style="color:var(--muted); font-size:0.86rem;">${t("emptySearch")}</p>`;
         return;
       }
 
-      grid.innerHTML = items.slice(0, 6).map((p) => {
-        const img = Array.isArray(p.images) && p.images[0] ? p.images[0] : "";
-        const target = categoryPage(p.category);
-        const catLabel = p.category === "fragrance" ? t("navFragrance") : p.category === "cosmetics" ? t("navCosmetics") : t("navHerbal");
+      track.innerHTML = items.map((p) => {
+        const img = Array.isArray(p.images) && p.images[0] ? p.images[0] : "assets/gallery/radiance-cream.jpg";
+        const title = lang === "ur" && p.nameUr ? p.nameUr : p.name;
+        const badge = lang === "ur" && p.badgeUr ? p.badgeUr : (p.badge || p.category || "Essenza");
+        const href = p.page || targetPage(p.category);
         return `
-          <article class="display-card">
-            <div class="display-img">${img ? `<img src="${img}" alt="${p.name}" />` : ""}</div>
-            <div class="display-body">
-              <div class="display-meta">
-                <span>${catLabel}</span>
-                <span>${p.inStock === false ? t("archive") : t("display")}</span>
-              </div>
-              <h3>${p.name}</h3>
-              <p>${p.description || ""}</p>
-              <div class="display-foot">
-                <strong>${formatPrice(p.pricePKR)}</strong>
-                <a class="display-link" href="${target}">${t("viewIn")} ${catLabel}</a>
-              </div>
+          <a class="strip-card" href="${href}">
+            <div class="strip-thumb">
+              <img src="${img}" alt="${title}" loading="lazy" />
+              <span class="strip-pill">${badge}</span>
             </div>
-          </article>
+            <div class="strip-title">${title}</div>
+            <div class="strip-price">${formatPrice(p.pricePKR)}</div>
+          </a>
         `;
       }).join("");
     }
 
-    langSelect.addEventListener("change", (e) => {
-      lang = e.target.value;
+    function setLang(next) {
+      lang = next;
       localStorage.setItem("essenza_lang", lang);
-      applyLanguage();
-      renderDisplayGrid();
-    });
+      applyLocale();
+      renderStrip();
+    }
 
-    currencySelect.addEventListener("change", (e) => {
-      currency = e.target.value;
+    function setCurrency(next) {
+      currency = next;
       localStorage.setItem("essenza_currency", currency);
-      renderDisplayGrid();
-    });
+      renderStrip();
+    }
 
+    langSelect.addEventListener("change", (e) => setLang(e.target.value));
+    mobileLangSelect.addEventListener("change", (e) => setLang(e.target.value));
+    currencySelect.addEventListener("change", (e) => setCurrency(e.target.value));
+    mobileCurrencySelect.addEventListener("change", (e) => setCurrency(e.target.value));
+
+    searchInput.addEventListener("input", (e) => {
+      query = e.target.value || "";
+      renderStrip();
+    });
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      searchQuery = document.getElementById("searchInput").value || "";
-      renderDisplayGrid();
+      query = searchInput.value || "";
+      renderStrip();
     });
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value || "";
-      renderDisplayGrid();
+    document.getElementById("stripNextBtn").addEventListener("click", () => {
+      const track = document.getElementById("stripTrack");
+      const isRtl = document.documentElement.dir === "rtl";
+      track.scrollBy({ left: isRtl ? -320 : 320, behavior: "smooth" });
     });
+
+    const drawer = document.getElementById("mobileNavDrawer");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => { drawer.style.display = "block"; });
+    document.getElementById("closeMobileMenuBtn").addEventListener("click", () => { drawer.style.display = "none"; });
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.style.display = "none"; });
 
     (async () => {
       updateBagCount();
+      applyLocale();
+      renderStrip();
       try {
         const res = await fetch(`${CONTENT_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
-          if (json && typeof json === "object") data = { ...FALLBACK, ...json };
+          if (json && typeof json === "object") {
+            state = {
+              ...state,
+              ...json,
+              products: Array.isArray(json.products) && json.products.length ? json.products : FALLBACK_PRODUCTS
+            };
+          }
         }
       } catch (_) {}
-      renderHero();
-      renderDisplayGrid();
+      applyLocale();
+      renderStrip();
     })();
   </script>
 </body>
