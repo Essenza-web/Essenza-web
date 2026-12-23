@@ -394,7 +394,7 @@
 <body>
 
   <!-- Charcoal Announcement Strip -->
-  <div class="announcement-bar">
+  <div class="announcement-bar" id="announcementBar">
     Pure Botanical Formulations &nbsp;&middot;&nbsp; Free Shipping in Pakistan &nbsp;&middot;&nbsp; Reviews 4.9 &#9733;&#9733;&#9733;&#9733;&#9733; &nbsp;&middot;&nbsp; Sourced from Swat &nbsp;&middot;&nbsp; International Delivery &nbsp;&middot;&nbsp; PKR / USD
   </div>
 
@@ -402,8 +402,8 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand" aria-label="Essenza Home">
-        <img src="assets/gallery/logo.jpg" alt="Essenza logo" />
-        <span class="brand-name">ESSENZA</span>
+        <img src="assets/gallery/logo.jpg" alt="Essenza logo" id="brandLogo" />
+        <span class="brand-name" id="brandName">ESSENZA</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
@@ -441,13 +441,14 @@
         src="assets/gallery/1homepage.jpg"
         alt="Essenza collection including Imagination Parfum, Rice Facewash, and Radiance Whitening Cream"
         class="hero-bg"
+        id="heroImage"
       />
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="hero-copy">
-          <h1>This is your natural glow. <em>Indulge It.</em></h1>
-          <p>Crafted with pure botanical extracts &amp; premium oils.</p>
-          <a href="#collection" class="btn-pill">Discover More &nbsp;&rsaquo;</a>
+          <h1 id="heroTitle">This is your natural glow. <em>Indulge It.</em></h1>
+          <p id="heroSubtitle">Crafted with pure botanical extracts &amp; premium oils.</p>
+          <a href="#collection" class="btn-pill" id="heroCta">Discover More &nbsp;&rsaquo;</a>
         </div>
       </div>
     </section>
@@ -455,12 +456,12 @@
     <!-- Display-Only Bestsellers Strip -->
     <section id="collection" class="showcase">
       <div class="showcase-intro">
-        <h2>Thoughtfully designed. Sustainably made. Purpose-built.</h2>
-        <p>Explore our signature formulations across Herbal, Cosmetics, and Fine Fragrance.</p>
-        <a href="herbal.html" class="btn-pill">Explore Collection &nbsp;&rsaquo;</a>
+        <h2 id="showcaseHeading">Thoughtfully designed. Sustainably made. Purpose-built.</h2>
+        <p id="showcaseSubtext">Explore our signature formulations across Herbal, Cosmetics, and Fine Fragrance.</p>
+        <a href="herbal.html" class="btn-pill" id="showcaseCta">Explore Collection &nbsp;&rsaquo;</a>
       </div>
 
-      <div class="product-strip">
+      <div class="product-strip" id="productStrip">
         <a href="cosmetics.html" class="product-card">
           <div class="card-media">
             <span class="badge">Natural Botanical</span>
@@ -535,12 +536,12 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="siteFooter">
     &copy; 2026 Essenza. Sourced from Swat, Pakistan. Pure Botanical Formulations &amp; Fine Fragrance.
   </footer>
 
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", async () => {
       // Mobile Drawer Toggle
       const menuToggle = document.getElementById("menuToggle");
       const mobileDrawer = document.getElementById("mobileDrawer");
@@ -554,15 +555,22 @@
 
       // PKR / USD Currency Switcher
       const currencyToggle = document.getElementById("currencyToggle");
-      const priceElements = document.querySelectorAll(".price");
+      let usdRate = 278;
+
+      function getPriceElements() {
+        return document.querySelectorAll(".price");
+      }
 
       function updatePrices(currency) {
-        priceElements.forEach((el) => {
+        getPriceElements().forEach((el) => {
           const pkr = Number(el.dataset.pkr);
-          const usd = Number(el.dataset.usd);
+          const rawUsd = el.dataset.usd;
+          const usd = rawUsd !== undefined && rawUsd !== ""
+            ? Number(rawUsd)
+            : (pkr > 0 && usdRate > 0 ? pkr / usdRate : 0);
           el.textContent =
             currency === "USD"
-              ? `$${usd.toFixed(0)} USD`
+              ? `$${Math.round(usd)} USD`
               : `PKR ${pkr.toLocaleString("en-PK")}`;
         });
       }
@@ -571,6 +579,120 @@
         currencyToggle.addEventListener("change", (e) => {
           updatePrices(e.target.value);
         });
+      }
+
+      // Admin Panel Hydration from data/studio-content.json
+      const isSafeAssetUrl = (url) =>
+        typeof url === "string" &&
+        /^(https?:\/\/|data:image\/|\.?\/?assets\/)/i.test(url.trim());
+
+      const categoryHref = (cat) => {
+        const key = String(cat || "").toLowerCase();
+        if (key.includes("herb")) return "herbal.html";
+        if (key.includes("frag") || key.includes("perf")) return "fragrance.html";
+        if (key.includes("cosm") || key.includes("cream")) return "cosmetics.html";
+        return "herbal.html";
+      };
+
+      try {
+        const res = await fetch(`data/studio-content.json?t=${Date.now()}`, {
+          cache: "no-store"
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+
+        if (Number(data.usdRate) > 0) usdRate = Number(data.usdRate);
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && typeof val === "string" && val.trim()) el.textContent = val;
+        };
+
+        setText("announcementBar", data.announcementBar || data.announcement);
+        setText("brandName", data.brandName);
+        setText("heroSubtitle", data.heroSubtitle);
+        setText("showcaseHeading", data.showcaseHeading || data.homeHeading);
+        setText("showcaseSubtext", data.showcaseSubtext || data.homeSubtext);
+        setText("siteFooter", data.footerText);
+
+        const heroTitleEl = document.getElementById("heroTitle");
+        if (heroTitleEl && typeof data.heroTitle === "string" && data.heroTitle.trim()) {
+          heroTitleEl.textContent = data.heroTitle;
+        }
+
+        const brandLogoEl = document.getElementById("brandLogo");
+        if (brandLogoEl && isSafeAssetUrl(data.brandLogo || data.logo)) {
+          brandLogoEl.src = (data.brandLogo || data.logo).trim();
+        }
+
+        const heroImgEl = document.getElementById("heroImage");
+        if (heroImgEl && isSafeAssetUrl(data.heroImage)) {
+          heroImgEl.src = data.heroImage.trim();
+        }
+
+        const stripEl = document.getElementById("productStrip");
+        const items = Array.isArray(data.products)
+          ? data.products
+          : Array.isArray(data.homeProducts)
+            ? data.homeProducts
+            : null;
+
+        if (stripEl && items && items.length) {
+          const limit = Math.max(1, Number(data.homeShowcaseLimit) || 6);
+          const visible = items.filter((p) => p && p.hidden !== true).slice(0, limit);
+          stripEl.innerHTML = "";
+
+          visible.forEach((p) => {
+            const card = document.createElement("a");
+            card.className = "product-card";
+            card.href = isSafeAssetUrl(p.href) ? p.href : categoryHref(p.category);
+
+            const media = document.createElement("div");
+            media.className = "card-media";
+
+            const badgeText = p.badge || (p.inStock === false ? "Out of Stock" : "");
+            if (badgeText) {
+              const badge = document.createElement("span");
+              badge.className = "badge";
+              badge.textContent = badgeText;
+              media.appendChild(badge);
+            }
+
+            const img = document.createElement("img");
+            const imgSrc = Array.isArray(p.images) && p.images[0] ? p.images[0] : p.image;
+            img.src = isSafeAssetUrl(imgSrc) ? imgSrc.trim() : "assets/gallery/1homepage.jpg";
+            img.alt = p.name || p.title || "Essenza product";
+            media.appendChild(img);
+
+            const title = document.createElement("div");
+            title.className = "card-title";
+            title.textContent = p.name || p.title || "Essenza Formulation";
+
+            const meta = document.createElement("div");
+            meta.className = "card-meta";
+
+            const cat = document.createElement("span");
+            cat.textContent = p.category || "Essenza";
+
+            const price = document.createElement("span");
+            price.className = "price";
+            const pkrVal = Number(p.pricePKR ?? p.price ?? 0);
+            price.dataset.pkr = String(pkrVal);
+            if (p.priceUSD !== undefined && p.priceUSD !== "") {
+              price.dataset.usd = String(Number(p.priceUSD));
+            }
+            price.textContent = `PKR ${pkrVal.toLocaleString("en-PK")}`;
+
+            meta.append(cat, price);
+            card.append(media, title, meta);
+            stripEl.appendChild(card);
+          });
+        }
+
+        if (currencyToggle) updatePrices(currencyToggle.value);
+      } catch (err) {
+        console.warn("Studio JSON not loaded on Home page, using defaults:", err);
       }
     });
   </script>
