@@ -514,7 +514,6 @@
       &copy; 2026 Essenza. Sourced from Swat, Pakistan. Pure Botanical Formulations &amp; Fine Fragrance.
     </div>
   </footer>
-
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       // PKR / USD Currency Switcher
@@ -540,7 +539,13 @@
       }
 
       if (currencyToggle) {
+        const saved = localStorage.getItem("essenza_currency");
+        if (saved === "PKR" || saved === "USD") {
+          currencyToggle.value = saved;
+          updatePrices(saved);
+        }
         currencyToggle.addEventListener("change", (e) => {
+          localStorage.setItem("essenza_currency", e.target.value);
           updatePrices(e.target.value);
         });
       }
@@ -549,6 +554,10 @@
       const isSafeAssetUrl = (url) =>
         typeof url === "string" &&
         /^(https?:\/\/|data:image\/|\.?\/?assets\/)/i.test(url.trim());
+
+      const isSafePageHref = (href) =>
+        typeof href === "string" &&
+        /^(?:\.?\/)?(?:index|herbal|fragrance|cosmetics|about)\.html(?:#[\w-]+)?$/i.test(href.trim());
 
       const categoryHref = (cat) => {
         const key = String(cat || "").toLowerCase();
@@ -607,7 +616,7 @@
           visible.forEach((p) => {
             const card = document.createElement("a");
             card.className = "product-card";
-            card.href = isSafeAssetUrl(p.href) ? p.href : categoryHref(p.category);
+            card.href = isSafePageHref(p.href) ? p.href.trim() : categoryHref(p.category);
 
             const media = document.createElement("div");
             media.className = "card-media";
