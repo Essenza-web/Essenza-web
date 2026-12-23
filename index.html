@@ -545,7 +545,7 @@
         });
       }
 
-      // Admin Panel Hydration from data/studio-content.json
+      // Admin Panel Hydration from data/studio-content.json (keeps 6 static cards unless explicitly overridden)
       const isSafeAssetUrl = (url) =>
         typeof url === "string" &&
         /^(https?:\/\/|data:image\/|\.?\/?assets\/)/i.test(url.trim());
@@ -595,11 +595,9 @@
         }
 
         const stripEl = document.getElementById("productStrip");
-        const items = Array.isArray(data.products)
-          ? data.products
-          : Array.isArray(data.homeProducts)
-            ? data.homeProducts
-            : null;
+        const items = data.replaceHomeStrip === true
+          ? (Array.isArray(data.homeProducts) ? data.homeProducts : (Array.isArray(data.products) ? data.products : null))
+          : null;
 
         if (stripEl && items && items.length) {
           const limit = Math.max(1, Number(data.homeShowcaseLimit) || 6);
