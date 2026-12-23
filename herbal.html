@@ -500,7 +500,6 @@
       &copy; 2026 Essenza. Sourced from Swat, Pakistan. Pure Botanical Formulations &amp; Fine Fragrance.
     </div>
   </footer>
-
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       const STARTER_HERBAL = [
@@ -521,8 +520,15 @@
         typeof url === "string" && /^(https?:\/\/|data:image\/|\.?\/?assets\/)/i.test(url.trim());
 
       const currencyToggle = document.getElementById("currencyToggle");
+      const savedCurrency = localStorage.getItem("essenza_currency");
+      if (currencyToggle && (savedCurrency === "PKR" || savedCurrency === "USD")) {
+        currencyToggle.value = savedCurrency;
+      }
+
       const track = document.getElementById("herbalTrack");
       const bagDrawer = document.getElementById("bagDrawer");
+
+      const getVisibleProducts = () => products.filter((p) => p && p.hidden !== true);
 
       const formatMoney = (pkr) => {
         const n = Number(pkr) || 0;
@@ -562,7 +568,7 @@
       };
 
       const renderProducts = () => {
-        const visible = products.filter((p) => p && p.hidden !== true);
+        const visible = getVisibleProducts();
         track.innerHTML = visible.map((p, i) => {
           const rawImg = Array.isArray(p.images) && p.images[0] ? p.images[0] : p.image;
           const img = isSafeAssetUrl(rawImg) ? rawImg.trim() : (i % 2 === 0 ? "assets/gallery/2herbal.jpg" : "assets/gallery/1herbal.jpg");
@@ -591,7 +597,8 @@
       track.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-add]");
         if (!btn) return;
-        const p = products[Number(btn.dataset.add)];
+        const visible = getVisibleProducts();
+        const p = visible[Number(btn.dataset.add)];
         if (!p) return;
         const existing = bag.find((item) => item.id === p.id);
         if (existing) existing.qty += 1;
@@ -611,7 +618,11 @@
       document.getElementById("closeBagBtn").addEventListener("click", () => bagDrawer.classList.remove("open"));
       document.getElementById("scrollPrev").addEventListener("click", () => track.scrollBy({ left: -320, behavior: "smooth" }));
       document.getElementById("scrollNext").addEventListener("click", () => track.scrollBy({ left: 320, behavior: "smooth" }));
-      currencyToggle.addEventListener("change", () => { renderProducts(); renderBag(); });
+      currencyToggle.addEventListener("change", (e) => {
+        localStorage.setItem("essenza_currency", e.target.value);
+        renderProducts();
+        renderBag();
+      });
 
       renderProducts();
       renderBag();
