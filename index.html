@@ -385,11 +385,11 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="index.html" class="active">Home</a>
-        <a href="herbal.html">Herbal</a>
-        <a href="fragrance.html">Fragrance</a>
-        <a href="cosmetics.html">Cosmetics</a>
-        <a href="about.html">About</a>
+        <a href="index.html" class="active" data-nav="home">Home</a>
+        <a href="herbal.html" data-nav="herbal">Herbal</a>
+        <a href="fragrance.html" data-nav="fragrance">Fragrance</a>
+        <a href="cosmetics.html" data-nav="cosmetics">Cosmetics</a>
+        <a href="about.html" data-nav="about">About</a>
       </nav>
       <div class="header-actions">
         <select id="currencyToggle" class="currency-select" aria-label="Select currency">
@@ -418,7 +418,6 @@
         </div>
       </div>
     </section>
-
     <!-- Display-Only Bestsellers Strip -->
     <section id="collection" class="showcase">
       <div class="showcase-intro">
@@ -504,11 +503,11 @@
 
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="Footer Navigation">
-      <a href="index.html" class="active">Home</a>
-      <a href="herbal.html">Herbal</a>
-      <a href="fragrance.html">Fragrance</a>
-      <a href="cosmetics.html">Cosmetics</a>
-      <a href="about.html">About</a>
+      <a href="index.html" class="active" data-nav="home">Home</a>
+      <a href="herbal.html" data-nav="herbal">Herbal</a>
+      <a href="fragrance.html" data-nav="fragrance">Fragrance</a>
+      <a href="cosmetics.html" data-nav="cosmetics">Cosmetics</a>
+      <a href="about.html" data-nav="about">About</a>
     </nav>
     <div id="siteFooter">
       &copy; 2026 Essenza. Sourced from Swat, Pakistan. Pure Botanical Formulations &amp; Fine Fragrance.
@@ -550,7 +549,7 @@
         });
       }
 
-      // Admin Panel Hydration from data/studio-content.json (keeps 6 static cards unless explicitly overridden)
+      // Admin Panel Hydration from data/studio-content.json
       const isSafeAssetUrl = (url) =>
         typeof url === "string" &&
         /^(https?:\/\/|data:image\/|\.?\/?assets\/)/i.test(url.trim());
@@ -582,11 +581,39 @@
           if (el && typeof val === "string" && val.trim()) el.textContent = val;
         };
 
+        const setCta = (id, label, href) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (typeof label === "string" && label.trim()) {
+            el.innerHTML = `${label.trim()} &nbsp;&rsaquo;`;
+          }
+          if (typeof href === "string" && href.trim() && (href.trim().startsWith("#") || isSafePageHref(href))) {
+            el.href = href.trim();
+          }
+        };
+
         setText("brandName", data.brandName);
+        if (typeof data.brandName === "string" && data.brandName.trim()) {
+          document.title = `${data.brandName.trim()} — Pure Botanical Skincare & Fine Fragrance`;
+        }
         setText("heroSubtitle", data.heroSubtitle);
         setText("showcaseHeading", data.showcaseHeading || data.homeHeading);
         setText("showcaseSubtext", data.showcaseSubtext || data.homeSubtext);
         setText("siteFooter", data.footerText);
+
+        setCta("heroCta", data.heroCtaLabel, data.heroCtaHref);
+        setCta("showcaseCta", data.showcaseCtaLabel, data.showcaseCtaHref);
+
+        if (data.navLabels && typeof data.navLabels === "object") {
+          ["home", "herbal", "fragrance", "cosmetics", "about"].forEach((key) => {
+            const label = data.navLabels[key];
+            if (typeof label === "string" && label.trim()) {
+              document.querySelectorAll(`[data-nav="${key}"]`).forEach((link) => {
+                link.textContent = label.trim();
+              });
+            }
+          });
+        }
 
         const heroTitleEl = document.getElementById("heroTitle");
         if (heroTitleEl && typeof data.heroTitle === "string" && data.heroTitle.trim()) {
