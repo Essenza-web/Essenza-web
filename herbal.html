@@ -29,6 +29,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: var(--font-sans);
       background: var(--white);
@@ -145,10 +149,10 @@
       cursor: pointer;
     }
 
-    /* Hero */
+    /* Hero (matched to Home framing) */
     .category-hero {
       position: relative;
-      min-height: 400px;
+      min-height: 540px;
       display: flex;
       align-items: center;
       background: var(--linen);
@@ -161,6 +165,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
 
     .hero-scrim {
@@ -169,8 +174,8 @@
       background: linear-gradient(
         90deg,
         rgba(245, 240, 232, 0.94) 0%,
-        rgba(245, 240, 232, 0.76) 48%,
-        rgba(245, 240, 232, 0.12) 100%
+        rgba(245, 240, 232, 0.72) 42%,
+        rgba(245, 240, 232, 0.08) 100%
       );
     }
 
@@ -180,31 +185,49 @@
       max-width: 1320px;
       width: 100%;
       margin: 0 auto;
-      padding: 52px 24px;
+      padding: 64px 24px;
     }
 
     .hero-copy {
-      max-width: 520px;
+      max-width: 480px;
     }
 
     .hero-copy h1 {
       font-family: var(--font-serif);
-      font-size: clamp(34px, 5vw, 52px);
+      font-size: clamp(36px, 5vw, 56px);
       font-weight: 500;
       line-height: 1.08;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .hero-copy p {
       font-size: 15px;
       color: #46423c;
+      margin-bottom: 24px;
     }
 
-    /* Scrollable Herbal Section */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--charcoal);
+      color: var(--white);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 12px 24px;
+      border-radius: 999px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      opacity: 0.88;
+    }
+
+    /* Vertical Scrollable Herbal Section */
     .herbal-section {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 56px 24px 72px;
+      padding: 64px 24px 80px;
     }
 
     .section-head {
@@ -212,7 +235,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .section-head h2 {
@@ -221,33 +244,13 @@
       font-weight: 500;
     }
 
-    .scroll-controls {
-      display: flex;
-      gap: 8px;
-    }
-
-    .scroll-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: var(--white);
-      color: var(--ink);
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .herbal-scroll-track {
-      display: flex;
-      gap: 20px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 14px;
+    .herbal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
     }
 
     .herbal-card {
-      flex: 0 0 290px;
-      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -263,12 +266,18 @@
       border-radius: 10px;
       overflow: hidden;
       background: var(--linen);
+      cursor: pointer;
     }
 
     .card-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .herbal-card:hover .card-media img {
+      transform: scale(1.03);
     }
 
     .badge {
@@ -283,9 +292,11 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
+
     .card-title {
       font-size: 15px;
       font-weight: 500;
+      cursor: pointer;
     }
 
     .card-meta {
@@ -323,6 +334,88 @@
       border: 1px solid var(--gold);
       background: var(--linen);
       color: var(--ink);
+    }
+
+    /* Product Inspection Modal */
+    .inspect-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 24, 22, 0.62);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .inspect-backdrop.open {
+      display: flex;
+    }
+
+    .inspect-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .inspect-media {
+      background: var(--linen);
+      aspect-ratio: 1 / 1;
+    }
+
+    .inspect-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .inspect-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inspect-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .inspect-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .inspect-close {
+      border: 1px solid var(--border);
+      background: var(--linen);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .inspect-meta {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .inspect-details {
+      font-size: 14px;
+      color: #3a3733;
+      line-height: 1.6;
     }
 
     /* Slide-Out Bag Drawer */
@@ -411,9 +504,36 @@
       border-color: var(--charcoal);
     }
 
+    @media (max-width: 960px) {
+      .herbal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .inspect-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 720px) {
       .main-nav {
         display: none;
+      }
+      .category-hero {
+        min-height: 460px;
+        align-items: flex-end;
+      }
+      .hero-scrim {
+        background: linear-gradient(
+          180deg,
+          rgba(245, 240, 232, 0.08) 0%,
+          rgba(245, 240, 232, 0.85) 58%,
+          rgba(245, 240, 232, 0.98) 100%
+        );
+      }
+      .hero-content {
+        padding: 32px 20px;
+      }
+      .herbal-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -429,11 +549,11 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="index.html">Home</a>
-        <a href="herbal.html" class="active">Herbal</a>
-        <a href="fragrance.html">Fragrance</a>
-        <a href="cosmetics.html">Cosmetics</a>
-        <a href="about.html">About</a>
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="herbal.html" class="active" data-nav="herbal">Herbal</a>
+        <a href="fragrance.html" data-nav="fragrance">Fragrance</a>
+        <a href="cosmetics.html" data-nav="cosmetics">Cosmetics</a>
+        <a href="about.html" data-nav="about">About</a>
       </nav>
 
       <div class="header-actions">
@@ -455,23 +575,47 @@
         <div class="hero-copy">
           <h1 id="herbalHeroTitle">Herbal Botanicals</h1>
           <p id="herbalHeroSubtitle">Small-batch botanical cleansers and extracts sourced for daily clarity.</p>
+          <a href="#collection" class="btn-pill" id="herbalHeroCta">Discover Products &nbsp;&rsaquo;</a>
         </div>
       </div>
     </section>
-
-    <!-- Scrollable Herbal Products (6 starter slots; expandable via Admin JSON) -->
-    <section class="herbal-section">
+    <!-- Vertical Scrollable Herbal Products (expandable via Admin JSON) -->
+    <section id="collection" class="herbal-section">
       <div class="section-head">
         <h2 id="herbalSectionTitle">Herbal Collection</h2>
-        <div class="scroll-controls">
-          <button type="button" class="scroll-btn" id="scrollPrev" aria-label="Scroll left">&lsaquo;</button>
-          <button type="button" class="scroll-btn" id="scrollNext" aria-label="Scroll right">&rsaquo;</button>
-        </div>
       </div>
 
-      <div class="herbal-scroll-track" id="herbalTrack"></div>
+      <div class="herbal-grid" id="herbalTrack"></div>
     </section>
   </main>
+
+  <!-- Product Inspection Box -->
+  <div class="inspect-backdrop" id="inspectModal" aria-hidden="true">
+    <div class="inspect-box" role="dialog" aria-modal="true" aria-labelledby="inspectTitle">
+      <div class="inspect-media">
+        <img id="inspectImg" src="assets/gallery/1herbal.jpg" alt="" />
+      </div>
+      <div class="inspect-body">
+        <div class="inspect-top">
+          <div>
+            <div class="muted" id="inspectBadge" style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);"></div>
+            <h3 class="inspect-title" id="inspectTitle"></h3>
+          </div>
+          <button type="button" class="inspect-close" id="closeInspectBtn">Close</button>
+        </div>
+        <div class="inspect-meta">
+          <span id="inspectSize"></span>
+          <strong id="inspectPrice" style="color:var(--ink);"></strong>
+        </div>
+        <p class="inspect-details" id="inspectDetails"></p>
+        <div class="card-actions">
+          <button type="button" class="btn-add" id="inspectAddBtn">Add to Bag</button>
+          <a class="btn-wa" id="inspectWaBtn" href="https://wa.me/923452728832" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Slide-Out Bag Drawer -->
   <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -490,11 +634,11 @@
 
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="Footer Navigation">
-      <a href="index.html">Home</a>
-      <a href="herbal.html" class="active">Herbal</a>
-      <a href="fragrance.html">Fragrance</a>
-      <a href="cosmetics.html">Cosmetics</a>
-      <a href="about.html">About</a>
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="herbal.html" class="active" data-nav="herbal">Herbal</a>
+      <a href="fragrance.html" data-nav="fragrance">Fragrance</a>
+      <a href="cosmetics.html" data-nav="cosmetics">Cosmetics</a>
+      <a href="about.html" data-nav="about">About</a>
     </nav>
     <div id="siteFooter">
       &copy; 2026 Essenza. Sourced from Swat, Pakistan. Pure Botanical Formulations &amp; Fine Fragrance.
@@ -503,18 +647,19 @@
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       const STARTER_HERBAL = [
-        { id: "h-1", name: "Vitamin C Face Wash — 100ml", size: "100ml", badge: "Citrus Extract", pricePKR: 1200, image: "assets/gallery/2herbal.jpg", inStock: true },
-        { id: "h-2", name: "Rice Facewash — 100ml", size: "100ml", badge: "Brightening", pricePKR: 1100, image: "assets/gallery/1herbal.jpg", inStock: true },
-        { id: "h-3", name: "Botanical Wash Reserve — 100ml", size: "100ml", badge: "Swat Extract", pricePKR: 1350, image: "assets/gallery/2herbal.jpg", inStock: true },
-        { id: "h-4", name: "Gentle Rice Cleanser — 100ml", size: "100ml", badge: "Daily Care", pricePKR: 1150, image: "assets/gallery/1herbal.jpg", inStock: true },
-        { id: "h-5", name: "Herbal Glow Wash — 100ml", size: "100ml", badge: "Bestseller", pricePKR: 1400, image: "assets/gallery/2herbal.jpg", inStock: true },
-        { id: "h-6", name: "Pure Botanical Rinse — 100ml", size: "100ml", badge: "Limited", pricePKR: 1450, image: "assets/gallery/1herbal.jpg", inStock: true }
+        { id: "h-1", name: "Vitamin C Face Wash — 100ml", size: "100ml", badge: "Citrus Extract", pricePKR: 1200, details: "Gentle daily botanical cleanser with citrus extract to refresh dull skin without stripping.", image: "assets/gallery/2herbal.jpg", inStock: true },
+        { id: "h-2", name: "Rice Facewash — 100ml", size: "100ml", badge: "Brightening", pricePKR: 1100, details: "Soft rice-water formulation designed to smooth texture and support natural clarity.", image: "assets/gallery/1herbal.jpg", inStock: true },
+        { id: "h-3", name: "Botanical Wash Reserve — 100ml", size: "100ml", badge: "Swat Extract", pricePKR: 1350, details: "Small-batch mountain herb wash crafted for balanced moisture and calm comfort.", image: "assets/gallery/2herbal.jpg", inStock: true },
+        { id: "h-4", name: "Gentle Rice Cleanser — 100ml", size: "100ml", badge: "Daily Care", pricePKR: 1150, details: "Low-foam everyday cleanser suitable for sensitive and combination routines.", image: "assets/gallery/1herbal.jpg", inStock: true },
+        { id: "h-5", name: "Herbal Glow Wash — 100ml", size: "100ml", badge: "Bestseller", pricePKR: 1400, details: "Signature herbal wash combining plant extracts for a clean, luminous finish.", image: "assets/gallery/2herbal.jpg", inStock: true },
+        { id: "h-6", name: "Pure Botanical Rinse — 100ml", size: "100ml", badge: "Limited", pricePKR: 1450, details: "Limited-run botanical face wash formulated for evening reset and hydration.", image: "assets/gallery/1herbal.jpg", inStock: true }
       ];
 
       let usdRate = 278;
       let whatsappDigits = "923452728832";
       let products = STARTER_HERBAL.slice();
       let bag = [];
+      let activeInspectIndex = null;
 
       const isSafeAssetUrl = (url) =>
         typeof url === "string" && /^(https?:\/\/|data:image\/|\.?\/?assets\/)/i.test(url.trim());
@@ -527,6 +672,7 @@
 
       const track = document.getElementById("herbalTrack");
       const bagDrawer = document.getElementById("bagDrawer");
+      const inspectModal = document.getElementById("inspectModal");
 
       const getVisibleProducts = () => products.filter((p) => p && p.hidden !== true);
 
@@ -536,6 +682,45 @@
           return `$${Math.round(n / usdRate)} USD`;
         }
         return `PKR ${n.toLocaleString("en-PK")}`;
+      };
+
+      const addToBagByProduct = (p) => {
+        if (!p) return;
+        const existing = bag.find((item) => item.id === p.id);
+        if (existing) existing.qty += 1;
+        else bag.push({ id: p.id, name: p.name, pricePKR: Number(p.pricePKR) || 0, qty: 1 });
+        renderBag();
+        bagDrawer.classList.add("open");
+      };
+
+      const openInspect = (index) => {
+        const visible = getVisibleProducts();
+        const p = visible[index];
+        if (!p) return;
+        activeInspectIndex = index;
+        const imgSrc = isSafeAssetUrl(p.image) ? p.image.trim() : (index % 2 === 0 ? "assets/gallery/2herbal.jpg" : "assets/gallery/1herbal.jpg");
+        const badge = p.badge || (p.inStock === false ? "Out of Stock" : "Herbal");
+        const priceLabel = formatMoney(p.pricePKR);
+
+        document.getElementById("inspectImg").src = imgSrc;
+        document.getElementById("inspectImg").alt = p.name;
+        document.getElementById("inspectBadge").textContent = badge;
+        document.getElementById("inspectTitle").textContent = p.name;
+        document.getElementById("inspectSize").textContent = `Size: ${p.size || "100ml"}`;
+        document.getElementById("inspectPrice").textContent = priceLabel;
+        document.getElementById("inspectDetails").textContent =
+          p.details || p.description || "Small-batch botanical formulation crafted for daily care.";
+        document.getElementById("inspectWaBtn").href =
+          `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(`Hello Essenza, I want to order: ${p.name} (${p.size || "100ml"}) — ${priceLabel}`)}`;
+
+        inspectModal.classList.add("open");
+        inspectModal.setAttribute("aria-hidden", "false");
+      };
+
+      const closeInspect = () => {
+        inspectModal.classList.remove("open");
+        inspectModal.setAttribute("aria-hidden", "true");
+        activeInspectIndex = null;
       };
 
       const renderBag = () => {
@@ -576,11 +761,11 @@
           const waText = encodeURIComponent(`Hello Essenza, I want to order: ${p.name} (${formatMoney(p.pricePKR)})`);
           return `
             <article class="herbal-card">
-              <div class="card-media">
+              <div class="card-media" data-inspect="${i}">
                 <span class="badge">${badge}</span>
                 <img src="${img}" alt="${p.name}" loading="lazy" />
               </div>
-              <div class="card-title">${p.name}</div>
+              <div class="card-title" data-inspect="${i}">${p.name}</div>
               <div class="card-meta">
                 <span>${p.size || "100ml"}</span>
                 <span>${formatMoney(p.pricePKR)}</span>
@@ -595,16 +780,28 @@
       };
 
       track.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-add]");
-        if (!btn) return;
+        const addBtn = e.target.closest("[data-add]");
+        if (addBtn) {
+          const visible = getVisibleProducts();
+          addToBagByProduct(visible[Number(addBtn.dataset.add)]);
+          return;
+        }
+        const inspectTarget = e.target.closest("[data-inspect]");
+        if (inspectTarget) {
+          openInspect(Number(inspectTarget.dataset.inspect));
+        }
+      });
+
+      document.getElementById("inspectAddBtn").addEventListener("click", () => {
+        if (activeInspectIndex === null) return;
         const visible = getVisibleProducts();
-        const p = visible[Number(btn.dataset.add)];
-        if (!p) return;
-        const existing = bag.find((item) => item.id === p.id);
-        if (existing) existing.qty += 1;
-        else bag.push({ id: p.id, name: p.name, pricePKR: Number(p.pricePKR) || 0, qty: 1 });
-        renderBag();
-        bagDrawer.classList.add("open");
+        addToBagByProduct(visible[activeInspectIndex]);
+        closeInspect();
+      });
+
+      document.getElementById("closeInspectBtn").addEventListener("click", closeInspect);
+      inspectModal.addEventListener("click", (e) => {
+        if (e.target === inspectModal) closeInspect();
       });
 
       document.getElementById("bagItems").addEventListener("click", (e) => {
@@ -616,12 +813,11 @@
 
       document.getElementById("openBagBtn").addEventListener("click", () => bagDrawer.classList.add("open"));
       document.getElementById("closeBagBtn").addEventListener("click", () => bagDrawer.classList.remove("open"));
-      document.getElementById("scrollPrev").addEventListener("click", () => track.scrollBy({ left: -320, behavior: "smooth" }));
-      document.getElementById("scrollNext").addEventListener("click", () => track.scrollBy({ left: 320, behavior: "smooth" }));
       currencyToggle.addEventListener("change", (e) => {
         localStorage.setItem("essenza_currency", e.target.value);
         renderProducts();
         renderBag();
+        if (activeInspectIndex !== null) openInspect(activeInspectIndex);
       });
 
       renderProducts();
@@ -644,10 +840,28 @@
           if (el && typeof val === "string" && val.trim()) el.textContent = val;
         };
         setText("brandName", data.brandName);
+        if (typeof data.brandName === "string" && data.brandName.trim()) {
+          document.title = `${data.brandName.trim()} — Herbal Botanicals`;
+        }
         setText("herbalHeroTitle", data.herbalHeroTitle);
         setText("herbalHeroSubtitle", data.herbalHeroSubtitle);
         setText("herbalSectionTitle", data.herbalSectionTitle);
         setText("siteFooter", data.footerText);
+
+        if (typeof data.herbalHeroCtaLabel === "string" && data.herbalHeroCtaLabel.trim()) {
+          document.getElementById("herbalHeroCta").innerHTML = `${data.herbalHeroCtaLabel.trim()} &nbsp;&rsaquo;`;
+        }
+
+        if (data.navLabels && typeof data.navLabels === "object") {
+          ["home", "herbal", "fragrance", "cosmetics", "about"].forEach((key) => {
+            const label = data.navLabels[key];
+            if (typeof label === "string" && label.trim()) {
+              document.querySelectorAll(`[data-nav="${key}"]`).forEach((link) => {
+                link.textContent = label.trim();
+              });
+            }
+          });
+        }
 
         if (isSafeAssetUrl(data.brandLogo || data.logo)) {
           document.getElementById("brandLogo").src = (data.brandLogo || data.logo).trim();
@@ -666,6 +880,7 @@
             name: p.name || p.title || "Herbal Formulation",
             size: p.size || "100ml",
             badge: p.badge || "Herbal",
+            details: p.details || p.description || "Small-batch botanical formulation crafted for daily care.",
             pricePKR: Number(p.pricePKR ?? p.price ?? 0),
             image: Array.isArray(p.images) && p.images[0] ? p.images[0] : p.image,
             inStock: p.inStock !== false,
