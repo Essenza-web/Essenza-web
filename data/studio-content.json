@@ -18,56 +18,319 @@
   "heroCtaHref": "herbal.html",
   "showcaseHeading": "Thoughtfully designed. Sustainably made. Purpose-built.",
   "showcaseSubtext": "Explore our signature formulations across Herbal, Cosmetics, and Fine Fragrance.",
+  "showcaseCtaLabel": "Explore Collection",
+  "showcaseCtaHref": "herbal.html",
   "replaceHomeStrip": false,
   "homeShowcaseLimit": 6,
   "homeProducts": [
-    { "id": "home-1", "name": "Radiance Whitening Cream — 30ml", "category": "Cosmetics", "size": "30ml", "badge": "Natural Botanical", "pricePKR": 2400, "priceUSD": 9, "image": "assets/gallery/2cosmetics.jpg", "href": "cosmetics.html", "inStock": true, "hidden": false },
-    { "id": "home-2", "name": "Vitamin C Face Wash — 100ml", "category": "Herbal", "size": "100ml", "badge": "Citrus Extract", "pricePKR": 1200, "priceUSD": 5, "image": "assets/gallery/2herbal.jpg", "href": "herbal.html", "inStock": true, "hidden": false },
-    { "id": "home-3", "name": "Rice Facewash — 100ml", "category": "Herbal", "size": "100ml", "badge": "Brightening Booster", "pricePKR": 1100, "priceUSD": 4, "image": "assets/gallery/1herbal.jpg", "href": "herbal.html", "inStock": true, "hidden": false },
-    { "id": "home-4", "name": "Hudson Valley Parfum — 50ml", "category": "Fragrance", "size": "50ml", "badge": "Signature Scent", "pricePKR": 4500, "priceUSD": 16, "image": "assets/gallery/2fragrance.jpg", "href": "fragrance.html", "inStock": true, "hidden": false },
-    { "id": "home-5", "name": "Imagination Parfum — 50ml", "category": "Fragrance", "size": "50ml", "badge": "Fine Parfum", "pricePKR": 4800, "priceUSD": 17, "image": "assets/gallery/1fragrance.jpg", "href": "fragrance.html", "inStock": true, "hidden": false },
-    { "id": "home-6", "name": "Radiance Whitening Cream — 12ml", "category": "Cosmetics", "size": "12ml", "badge": "Travel Size", "pricePKR": 1150, "priceUSD": 4, "image": "assets/gallery/1cosmetics.jpg", "href": "cosmetics.html", "inStock": true, "hidden": false }
+    {
+      "id": "home-1",
+      "name": "Radiance Whitening Cream — 30ml",
+      "category": "Cosmetics",
+      "size": "30ml",
+      "badge": "Natural Botanical",
+      "pricePKR": 2400,
+      "priceUSD": 9,
+      "image": "assets/gallery/2cosmetics.jpg",
+      "href": "cosmetics.html",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "home-2",
+      "name": "Vitamin C Face Wash — 100ml",
+      "category": "Herbal",
+      "size": "100ml",
+      "badge": "Citrus Extract",
+      "pricePKR": 1200,
+      "priceUSD": 5,
+      "image": "assets/gallery/2herbal.jpg",
+      "href": "herbal.html",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "home-3",
+      "name": "Rice Facewash — 100ml",
+      "category": "Herbal",
+      "size": "100ml",
+      "badge": "Brightening Booster",
+      "pricePKR": 1100,
+      "priceUSD": 4,
+      "image": "assets/gallery/1herbal.jpg",
+      "href": "herbal.html",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "home-4",
+      "name": "Hudson Valley Parfum — 50ml",
+      "category": "Fragrance",
+      "size": "50ml",
+      "badge": "Signature Scent",
+      "pricePKR": 4500,
+      "priceUSD": 16,
+      "image": "assets/gallery/2fragrance.jpg",
+      "href": "fragrance.html",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "home-5",
+      "name": "Imagination Parfum — 50ml",
+      "category": "Fragrance",
+      "size": "50ml",
+      "badge": "Fine Parfum",
+      "pricePKR": 4800,
+      "priceUSD": 17,
+      "image": "assets/gallery/1fragrance.jpg",
+      "href": "fragrance.html",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "home-6",
+      "name": "Radiance Whitening Cream — 12ml",
+      "category": "Cosmetics",
+      "size": "12ml",
+      "badge": "Travel Size",
+      "pricePKR": 1150,
+      "priceUSD": 4,
+      "image": "assets/gallery/1cosmetics.jpg",
+      "href": "cosmetics.html",
+      "inStock": true,
+      "hidden": false
+    }
   ],
   "herbalHeroTitle": "Herbal Botanicals",
   "herbalHeroSubtitle": "Small-batch botanical cleansers and extracts sourced for daily clarity.",
   "herbalHeroImage": "assets/gallery/1herbal.jpg",
+  "herbalHeroCtaLabel": "Discover Products",
   "herbalSectionTitle": "Herbal Collection",
   "herbalProducts": [
-    { "id": "h-1", "name": "Vitamin C Face Wash — 100ml", "size": "100ml", "badge": "Citrus Extract", "pricePKR": 1200, "image": "assets/gallery/2herbal.jpg", "inStock": true, "hidden": false },
-    { "id": "h-2", "name": "Rice Facewash — 100ml", "size": "100ml", "badge": "Brightening", "pricePKR": 1100, "image": "assets/gallery/1herbal.jpg", "inStock": true, "hidden": false },
-    { "id": "h-3", "name": "Botanical Wash Reserve — 100ml", "size": "100ml", "badge": "Swat Extract", "pricePKR": 1350, "image": "assets/gallery/2herbal.jpg", "inStock": true, "hidden": false },
-    { "id": "h-4", "name": "Gentle Rice Cleanser — 100ml", "size": "100ml", "badge": "Daily Care", "pricePKR": 1150, "image": "assets/gallery/1herbal.jpg", "inStock": true, "hidden": false },
-    { "id": "h-5", "name": "Herbal Glow Wash — 100ml", "size": "100ml", "badge": "Bestseller", "pricePKR": 1400, "image": "assets/gallery/2herbal.jpg", "inStock": true, "hidden": false },
-    { "id": "h-6", "name": "Pure Botanical Rinse — 100ml", "size": "100ml", "badge": "Limited", "pricePKR": 1450, "image": "assets/gallery/1herbal.jpg", "inStock": true, "hidden": false }
+    {
+      "id": "h-1",
+      "name": "Vitamin C Face Wash — 100ml",
+      "size": "100ml",
+      "badge": "Citrus Extract",
+      "pricePKR": 1200,
+      "image": "assets/gallery/2herbal.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "h-2",
+      "name": "Rice Facewash — 100ml",
+      "size": "100ml",
+      "badge": "Brightening",
+      "pricePKR": 1100,
+      "image": "assets/gallery/1herbal.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "h-3",
+      "name": "Botanical Wash Reserve — 100ml",
+      "size": "100ml",
+      "badge": "Swat Extract",
+      "pricePKR": 1350,
+      "image": "assets/gallery/2herbal.jpg",
+      "inStock": true,
+      "hidden": false,
+      "details": "Best for sensitive skin tones"
+    },
+    {
+      "id": "h-4",
+      "name": "Gentle Rice Cleanser — 100ml",
+      "size": "100ml",
+      "badge": "Daily Care",
+      "pricePKR": 1150,
+      "image": "assets/gallery/1herbal.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "h-5",
+      "name": "Herbal Glow Wash — 100ml",
+      "size": "100ml",
+      "badge": "Bestseller",
+      "pricePKR": 1400,
+      "image": "assets/gallery/2herbal.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "h-6",
+      "name": "Pure Botanical Rinse — 100ml",
+      "size": "100ml",
+      "badge": "Limited",
+      "pricePKR": 1450,
+      "image": "assets/gallery/1herbal.jpg",
+      "inStock": true,
+      "hidden": false
+    }
   ],
   "fragranceHeroTitle": "Fine Fragrance",
   "fragranceHeroSubtitle": "Composed oils and signature parfums crafted for lasting presence.",
   "fragranceHeroImage": "assets/gallery/1fragrance.jpg",
+  "fragranceHeroCtaLabel": "Discover Products",
   "fragranceSectionTitle": "Fragrance Collection",
   "fragranceProducts": [
-    { "id": "f-1", "name": "Imagination Parfum — 50ml", "size": "50ml", "badge": "Fine Parfum", "pricePKR": 4800, "image": "assets/gallery/1fragrance.jpg", "inStock": true, "hidden": false },
-    { "id": "f-2", "name": "Hudson Valley Parfum — 50ml", "size": "50ml", "badge": "Signature Scent", "pricePKR": 4500, "image": "assets/gallery/2fragrance.jpg", "inStock": true, "hidden": false },
-    { "id": "f-3", "name": "Nocturne Reserve — 50ml", "size": "50ml", "badge": "Woody Notes", "pricePKR": 4950, "image": "assets/gallery/1fragrance.jpg", "inStock": true, "hidden": false },
-    { "id": "f-4", "name": "Amber Veil Extrait — 50ml", "size": "50ml", "badge": "Evening", "pricePKR": 5200, "image": "assets/gallery/2fragrance.jpg", "inStock": true, "hidden": false },
-    { "id": "f-5", "name": "Cedar & Linen EDP — 50ml", "size": "50ml", "badge": "Bestseller", "pricePKR": 4600, "image": "assets/gallery/1fragrance.jpg", "inStock": true, "hidden": false },
-    { "id": "f-6", "name": "Atelier Discovery — 50ml", "size": "50ml", "badge": "Limited", "pricePKR": 5100, "image": "assets/gallery/2fragrance.jpg", "inStock": true, "hidden": false }
+    {
+      "id": "f-1",
+      "name": "Imagination Parfum — 50ml",
+      "size": "50ml",
+      "badge": "Fine Parfum",
+      "pricePKR": 4800,
+      "image": "assets/gallery/1fragrance.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "f-2",
+      "name": "Hudson Valley Parfum — 50ml",
+      "size": "50ml",
+      "badge": "Signature Scent",
+      "pricePKR": 4500,
+      "image": "assets/gallery/2fragrance.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "f-3",
+      "name": "Nocturne Reserve — 50ml",
+      "size": "50ml",
+      "badge": "Woody Notes",
+      "pricePKR": 4950,
+      "image": "assets/gallery/1fragrance.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "f-4",
+      "name": "Amber Veil Extrait — 50ml",
+      "size": "50ml",
+      "badge": "Evening",
+      "pricePKR": 5200,
+      "image": "assets/gallery/2fragrance.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "f-5",
+      "name": "Cedar & Linen EDP — 50ml",
+      "size": "50ml",
+      "badge": "Bestseller",
+      "pricePKR": 4600,
+      "image": "assets/gallery/1fragrance.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "f-6",
+      "name": "Atelier Discovery — 50ml",
+      "size": "50ml",
+      "badge": "Limited",
+      "pricePKR": 5100,
+      "image": "assets/gallery/2fragrance.jpg",
+      "inStock": true,
+      "hidden": false
+    }
   ],
   "cosmeticsHeroTitle": "Clean Cosmetics",
   "cosmeticsHeroSubtitle": "Botanical brightening creams and everyday essentials formulated for natural radiance.",
   "cosmeticsHeroImage": "assets/gallery/2cosmetics.jpg",
+  "cosmeticsHeroCtaLabel": "Discover Products",
   "cosmeticsSectionTitle": "Cosmetics Collection",
   "cosmeticsProducts": [
-    { "id": "c-1", "name": "Radiance Whitening Cream — 30ml", "size": "30ml", "badge": "Natural Botanical", "pricePKR": 2400, "image": "assets/gallery/2cosmetics.jpg", "inStock": true, "hidden": false },
-    { "id": "c-2", "name": "Radiance Whitening Cream — 12ml", "size": "12ml", "badge": "Travel Size", "pricePKR": 1150, "image": "assets/gallery/1cosmetics.jpg", "inStock": true, "hidden": false },
-    { "id": "c-3", "name": "Botanical Glow Cream — 30ml", "size": "30ml", "badge": "Daily Care", "pricePKR": 2600, "image": "assets/gallery/2cosmetics.jpg", "inStock": true, "hidden": false },
-    { "id": "c-4", "name": "Velvet Skin Balm — 15ml", "size": "15ml", "badge": "New", "pricePKR": 1500, "image": "assets/gallery/1cosmetics.jpg", "inStock": true, "hidden": false },
-    { "id": "c-5", "name": "Luminous Day Cream — 30ml", "size": "30ml", "badge": "Bestseller", "pricePKR": 2500, "image": "assets/gallery/2cosmetics.jpg", "inStock": true, "hidden": false },
-    { "id": "c-6", "name": "Pure Silk Cream — 12ml", "size": "12ml", "badge": "Limited", "pricePKR": 1250, "image": "assets/gallery/1cosmetics.jpg", "inStock": true, "hidden": false }
+    {
+      "id": "c-1",
+      "name": "Radiance Whitening Cream — 30ml",
+      "size": "30ml",
+      "badge": "Natural Botanical",
+      "pricePKR": 2400,
+      "image": "assets/gallery/2cosmetics.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "c-2",
+      "name": "Radiance Whitening Cream — 12ml",
+      "size": "12ml",
+      "badge": "Travel Size",
+      "pricePKR": 1150,
+      "image": "assets/gallery/1cosmetics.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "c-3",
+      "name": "Botanical Glow Cream — 30ml",
+      "size": "30ml",
+      "badge": "Daily Care",
+      "pricePKR": 2600,
+      "image": "assets/gallery/2cosmetics.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "c-4",
+      "name": "Velvet Skin Balm — 15ml",
+      "size": "15ml",
+      "badge": "New",
+      "pricePKR": 1500,
+      "image": "assets/gallery/1cosmetics.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "c-5",
+      "name": "Luminous Day Cream — 30ml",
+      "size": "30ml",
+      "badge": "Bestseller",
+      "pricePKR": 2500,
+      "image": "assets/gallery/2cosmetics.jpg",
+      "inStock": true,
+      "hidden": false
+    },
+    {
+      "id": "c-6",
+      "name": "Pure Silk Cream — 12ml",
+      "size": "12ml",
+      "badge": "Limited",
+      "pricePKR": 1250,
+      "image": "assets/gallery/1cosmetics.jpg",
+      "inStock": true,
+      "hidden": false
+    }
   ],
+  "aboutKicker": "Origin & Craft",
   "aboutTitle": "About Essenza",
   "aboutSubtitle": "Sourced from Swat, Pakistan — pure botanical formulations and fine fragrance crafted for everyday ritual.",
   "aboutText": "Essenza brings together small-batch herbal cleansers, clean cosmetics, and signature parfums designed with simplicity and care.",
+  "aboutContactTitle": "Direct Inquiries & Orders",
+  "aboutContactNote": "Direct WhatsApp Concierge for orders, gifting, and wholesale inquiries.",
+  "aboutWhatsappCta": "Message on WhatsApp",
+  "aboutPillars": [
+    {
+      "title": "Herbal",
+      "text": "Small-batch cleansers and botanical extracts—including Vitamin C and Rice face washes—made for daily clarity.",
+      "linkLabel": "Explore Herbal",
+      "href": "herbal.html"
+    },
+    {
+      "title": "Fragrance",
+      "text": "Composed oils and signature parfums—including Imagination and Hudson Valley—crafted for lasting presence.",
+      "linkLabel": "Explore Fragrance",
+      "href": "fragrance.html"
+    },
+    {
+      "title": "Cosmetics",
+      "text": "Botanical creams and finish essentials—including Radiance Whitening Cream in 30ml and 12ml—for studio and travel.",
+      "linkLabel": "Explore Cosmetics",
+      "href": "cosmetics.html"
+    }
+  ],
   "aboutImage": "assets/gallery/1homepage.jpg",
-  "aboutOriginLabel": "Swat, Pakistan",
-  "aboutContactNote": "Direct WhatsApp Concierge for orders, gifting, and wholesale inquiries."
+  "aboutOriginLabel": "Swat, Pakistan"
 }
