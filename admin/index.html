@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Essenza Admin — Mirror Studio</title>
+  <title>Essenza — Studio Editor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -23,21 +23,37 @@
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: var(--font-sans);
-      background: var(--linen);
+      background: var(--white);
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Firebase Auth Gate */
-    .auth-shell {
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Auth Gate (Rendered First While Signed Out) */
+    .auth-gate {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
+      background: var(--linen);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 24px;
     }
 
@@ -46,60 +62,117 @@
       background: var(--white);
       border: 1px solid var(--gold);
       border-radius: 16px;
-      padding: 32px;
+      padding: 36px 32px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .auth-brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .auth-brand span {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
 
     .auth-card h1 {
       font-family: var(--font-serif);
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      line-height: 1.1;
     }
 
-    .auth-card p { font-size: 13px; color: var(--muted); }
+    .auth-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
 
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 12px; color: var(--muted); }
-    .field input, .field textarea, .field select {
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
       width: 100%;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--ink);
       background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 10px;
     }
 
-    .btn-primary, .btn-secondary, .btn-gold {
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      background: var(--charcoal);
+      color: var(--white);
+      border: 1px solid var(--charcoal);
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--linen);
+      color: var(--ink);
+      border: 1px solid var(--gold);
       border-radius: 999px;
       padding: 9px 16px;
       font-size: 12px;
-      letter-spacing: 0.04em;
       cursor: pointer;
-      border: 1px solid var(--charcoal);
     }
 
-    .btn-primary { background: var(--charcoal); color: var(--white); }
-    .btn-gold { background: var(--linen); color: var(--ink); border-color: var(--gold); }
-    .btn-secondary { background: var(--white); color: var(--ink); border-color: var(--border); }
+    .auth-error {
+      font-size: 12px;
+      color: #8f2d22;
+      min-height: 18px;
+    }
 
-    .status-msg { font-size: 12px; color: var(--muted); min-height: 18px; }
+    /* Studio Shell (Hidden Until Authenticated) */
+    .studio-shell {
+      display: none;
+    }
 
-    /* Studio Layout (hidden until Firebase Auth confirms sign-in) */
-    .studio-shell { display: none; min-height: 100vh; flex-direction: column; }
-    .studio-shell.ready { display: flex; }
+    .studio-shell.ready {
+      display: block;
+    }
 
-    .studio-bar {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+    /* Floating Publish Bar (Matches Essenza Aesthetic) */
+    .publish-bar {
+      background: var(--linen);
+      border-bottom: 1px solid var(--gold);
+      padding: 10px 24px;
+    }
+
+    .publish-bar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -107,335 +180,578 @@
       gap: 12px;
     }
 
-    .studio-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .tab-btn.active { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
-
-    .studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-
-    .publish-strip {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
+    .publish-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      font-size: 12px;
+      flex: 1;
     }
 
-    .publish-strip input {
+    .pat-input {
+      min-width: 240px;
+      max-width: 340px;
+      flex: 1;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
+      background: var(--white);
+      color: var(--ink);
       font-size: 12px;
-      background: var(--linen);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    /* Mirrored Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .mirror-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .mirror-tab {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: #3a3733;
+      cursor: pointer;
+    }
+
+    .mirror-tab.active {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .mirror-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* Editable Slot Highlighting Inside the Mirror */
+    [data-edit] {
+      cursor: pointer;
+      outline: 1px dashed transparent;
+      outline-offset: 3px;
+      border-radius: 6px;
+      transition: outline-color 0.15s ease, background 0.15s ease;
+    }
+
+    [data-edit]:hover {
+      outline-color: var(--gold);
+      background: rgba(184, 149, 82, 0.08);
+    }
+
+    [data-edit].selected {
+      outline: 2px solid var(--charcoal);
+      background: rgba(245, 240, 232, 0.65);
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Firebase Auth Gate First -->
-  <section class="auth-shell" id="authGate">
+  <!-- 1. Firebase Auth Gate (Only View Shown Until Signed In) -->
+  <section class="auth-gate" id="authGate">
     <form class="auth-card" id="loginForm">
+      <div class="auth-brand">
+        <img src="../assets/gallery/logo.jpg" alt="Essenza logo" />
+        <span>ESSENZA</span>
+      </div>
       <div>
-        <div style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold);">Essenza Studio</div>
-        <h1>Admin Sign In</h1>
-        <p>Authenticated Firebase access required before loading the mirror editor.</p>
+        <h1>Studio Sign In</h1>
+        <p>Sign in with your Essenza admin account to edit the live mirrored site.</p>
       </div>
-      <div class="field">
-        <label for="authEmail">Admin Email</label>
-        <input id="authEmail" type="email" required autocomplete="username" />
-      </div>
-      <div class="field">
-        <label for="authPassword">Password</label>
-        <input id="authPassword" type="password" required autocomplete="current-password" />
-      </div>
-      <button type="submit" class="btn-primary">Sign In</button>
-      <div class="status-msg" id="authStatus"></div>
+      <label class="field">
+        Email
+        <input type="email" id="loginEmail" required autocomplete="username" placeholder="admin@essenza.pk" />
+      </label>
+      <label class="field">
+        Password
+        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" />
+      </label>
+      <div class="auth-error" id="loginError"></div>
+      <button type="submit" class="btn-primary" id="loginBtn">Sign In</button>
     </form>
   </section>
 
-  <!-- 2. Gated Mirror Studio -->
+  <!-- 2. Authenticated Mirrored Studio Shell -->
   <div class="studio-shell" id="studioShell">
-    <header class="studio-bar">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <strong style="font-family:var(--font-serif); font-size:22px; letter-spacing:0.14em;">ESSENZA MIRROR</strong>
-        <span style="font-size:11px; color:var(--muted);">Links &amp; WhatsApp disabled</span>
+    <div class="publish-bar">
+      <div class="publish-bar-inner">
+        <div class="publish-controls">
+          <input
+            type="password"
+            id="sessionPat"
+            class="pat-input"
+            placeholder="Session GitHub PAT (Actions + Contents R/W)"
+            autocomplete="off"
+          />
+          <button type="button" class="btn-primary" id="publishBtn">Publish Changes</button>
+          <button type="button" class="btn-gold" id="globalSettingsBtn">Site &amp; Currency</button>
+          <span class="status-pill" id="publishStatus">Ready</span>
+        </div>
+        <button type="button" class="btn-gold" id="signOutBtn">Sign Out</button>
       </div>
+    </div>
 
-      <div class="studio-tabs" id="pageTabs">
-        <button type="button" class="tab-btn active" data-tab="home">Home</button>
-        <button type="button" class="tab-btn" data-tab="herbal">Herbal</button>
-        <button type="button" class="tab-btn" data-tab="fragrance">Fragrance</button>
-        <button type="button" class="tab-btn" data-tab="cosmetics">Cosmetics</button>
-        <button type="button" class="tab-btn" data-tab="about">About</button>
-        <button type="button" class="tab-btn" data-tab="json">Raw JSON</button>
-      </div>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand" data-edit="brand" title="Edit Logo & Brand Name">
+          <img src="../assets/gallery/logo.jpg" alt="Essenza logo" id="mirrorLogo" />
+          <span class="brand-name" id="mirrorBrandName">ESSENZA</span>
+        </div>
 
-      <div class="studio-actions">
-        <button type="button" class="btn-secondary" id="reloadJsonBtn">Reload JSON</button>
-        <button type="button" class="btn-gold" id="downloadJsonBtn">Download JSON</button>
-        <button type="button" class="btn-secondary" id="signOutBtn">Sign Out</button>
+        <nav class="mirror-nav" aria-label="Mirrored Page Tabs">
+          <button type="button" class="mirror-tab active" data-page="home">Home</button>
+          <button type="button" class="mirror-tab" data-page="herbal">Herbal</button>
+          <button type="button" class="mirror-tab" data-page="fragrance">Fragrance</button>
+          <button type="button" class="mirror-tab" data-page="cosmetics">Cosmetics</button>
+          <button type="button" class="mirror-tab" data-page="about">About</button>
+        </nav>
+
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-gold" id="mirrorCurrencyBtn">PKR</button>
+          <button type="button" class="btn-gold" id="mirrorBagBtn" style="display:none;">Bag (0)</button>
+        </div>
       </div>
     </header>
-
-    <div class="publish-strip">
-      <label>Repo: <input id="ghRepo" value="Essenza-web/Essenza-web" size="24" /></label>
-      <label>Branch: <input id="ghBranch" value="main" size="8" /></label>
-      <label>Session PAT (Actions): <input id="ghPat" type="password" placeholder="ghp_... (session only)" size="24" autocomplete="off" /></label>
-      <button type="button" class="btn-primary" id="publishBtn">Publish via GitHub Actions</button>
-      <span class="status-msg" id="publishStatus"></span>
-    </div>
     <style>
-      .studio-workspace {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 360px;
-        gap: 20px;
-        max-width: 1440px;
-        width: 100%;
-        margin: 20px auto 48px;
-        padding: 0 20px;
-        align-items: start;
-      }
-
-      .mirror-frame {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        overflow: hidden;
-      }
-
-      /* Non-functional mirror chrome */
-      .mirror-chrome {
-        background: var(--white);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 22px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .mirror-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .mirror-brand img {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        object-fit: cover;
-      }
-
-      .mirror-nav {
-        display: flex;
-        gap: 20px;
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .mirror-hero {
+      /* Mirrored Page Styles (Matches Essenza Storefront) */
+      .hero {
         position: relative;
-        min-height: 320px;
+        min-height: 540px;
         display: flex;
         align-items: center;
         background: var(--linen);
         overflow: hidden;
       }
 
-      .mirror-hero img {
+      .hero-bg {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: center;
       }
 
-      .mirror-hero-scrim {
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(245, 240, 232, 0.94) 0%,
+          rgba(245, 240, 232, 0.72) 42%,
+          rgba(245, 240, 232, 0.08) 100%
+        );
+      }
+
+      .hero-content {
         position: relative;
         z-index: 2;
-        max-width: 560px;
-        padding: 36px 28px;
-        background: linear-gradient(90deg, rgba(245, 240, 232, 0.94), rgba(245, 240, 232, 0.65));
+        max-width: 1320px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 64px 24px;
       }
 
-      .mirror-hero h1 {
+      .hero-copy {
+        max-width: 480px;
+      }
+
+      .hero-copy h1 {
         font-family: var(--font-serif);
-        font-size: clamp(28px, 4vw, 44px);
+        font-size: clamp(36px, 5vw, 56px);
         font-weight: 500;
         line-height: 1.08;
-        margin-bottom: 8px;
+        margin-bottom: 16px;
       }
 
-      .mirror-body {
-        padding: 28px;
+      .hero-copy p {
+        font-size: 15px;
+        color: #46423c;
+        margin-bottom: 24px;
       }
 
-      .mirror-strip {
+      .btn-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--charcoal);
+        color: var(--white);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        padding: 12px 24px;
+        border-radius: 999px;
+      }
+
+      .showcase {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 72px 24px;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 40px;
+        align-items: start;
+      }
+
+      .showcase-intro h2 {
+        font-family: var(--font-serif);
+        font-size: 32px;
+        font-weight: 500;
+        line-height: 1.18;
+        margin-bottom: 16px;
+      }
+
+      .showcase-intro p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      .collection-wrap {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 64px 24px 80px;
+      }
+
+      .collection-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .collection-head h2 {
+        font-family: var(--font-serif);
+        font-size: 32px;
+        font-weight: 500;
+      }
+
+      .product-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 16px;
+        gap: 24px;
       }
 
-      .mirror-card {
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: var(--white);
         border: 1px solid var(--border);
         border-radius: 12px;
         padding: 12px;
-        background: var(--white);
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
       }
 
-      .mirror-card-img {
+      .product-card.is-hidden {
+        opacity: 0.45;
+      }
+
+      .card-media {
+        position: relative;
         aspect-ratio: 1 / 1;
-        border-radius: 8px;
+        border-radius: 10px;
         overflow: hidden;
         background: var(--linen);
       }
 
-      .mirror-card-img img {
+      .card-media img {
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
 
-      .mirror-card-actions {
-        display: flex;
-        gap: 6px;
-        margin-top: auto;
-      }
-
-      .mirror-card-actions button {
-        flex: 1;
-        font-size: 11px;
-        padding: 5px 8px;
-        border-radius: 999px;
-        border: 1px solid var(--border);
-        background: var(--linen);
+      .badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(255, 255, 255, 0.92);
         color: var(--ink);
+        font-size: 10px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 999px;
       }
 
-      /* Editable target affordance */
-      .editable-target {
-        cursor: pointer;
-        outline: 1px dashed transparent;
-        outline-offset: 2px;
-        transition: outline-color 0.15s ease, background-color 0.15s ease;
+      .card-title {
+        font-size: 15px;
+        font-weight: 500;
       }
 
-      .editable-target:hover {
-        outline-color: var(--gold);
-        background: rgba(184, 149, 82, 0.08);
+      .card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
       }
 
-      .editable-target.selected {
-        outline: 2px solid var(--charcoal);
-        background: rgba(184, 149, 82, 0.14);
+      /* Mirrored About Layout */
+      .about-main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 72px 24px 88px;
       }
 
-      /* Inspector Drawer */
-      .inspector-panel {
-        position: sticky;
-        top: 118px;
+      .about-header {
+        border-bottom: 1px solid var(--gold);
+        padding-bottom: 32px;
+        margin-bottom: 44px;
+      }
+
+      .kicker {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 12px;
+      }
+
+      .about-header h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(38px, 5vw, 56px);
+        font-weight: 500;
+        line-height: 1.08;
+        margin-bottom: 14px;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-bottom: 48px;
+      }
+
+      .pillar-card {
         background: var(--white);
-        border: 1px solid var(--gold);
-        border-radius: 16px;
-        padding: 20px;
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--gold);
+        border-radius: 12px;
+        padding: 24px;
         display: flex;
         flex-direction: column;
-        gap: 14px;
-        max-height: calc(100vh - 140px);
-        overflow-y: auto;
+        gap: 10px;
       }
 
-      .inspector-panel h2 {
+      .pillar-card h2 {
         font-family: var(--font-serif);
         font-size: 26px;
         font-weight: 500;
       }
 
-      .product-manager-list {
+      .contact-box {
+        border: 1px solid var(--gold);
+        border-radius: 14px;
+        padding: 32px;
+        background: var(--white);
         display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .pm-row {
-        display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 8px 10px;
-        font-size: 12px;
+        gap: 20px;
       }
 
-      .pm-btns { display: flex; gap: 4px; }
-      .pm-btns button {
-        border: 1px solid var(--border);
+      /* Mirrored Footer */
+      .site-footer {
         background: var(--linen);
-        border-radius: 6px;
-        padding: 3px 7px;
-        font-size: 11px;
+        border-top: 1px solid var(--border);
+        padding: 36px 24px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .footer-pill {
+        display: inline-flex;
+        align-items: center;
+        background: var(--white);
+        color: var(--ink);
+        border: 1px solid var(--gold);
+        border-radius: 999px;
+        padding: 8px 18px;
+        font-size: 12px;
+        letter-spacing: 0.04em;
         cursor: pointer;
       }
 
-      .json-editor {
-        width: 100%;
-        min-height: 520px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 16px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 12px;
+      .footer-pill.active {
+        background: var(--charcoal);
+        color: var(--white);
+        border-color: var(--charcoal);
+      }
+
+      /* Slide-Out Inspector Drawer */
+      .inspector-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(400px, 100vw);
+        height: 100vh;
         background: var(--white);
+        border-left: 1px solid var(--gold);
+        z-index: 300;
+        padding: 24px;
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+        overflow-y: auto;
+      }
+
+      .inspector-drawer.open {
+        display: flex;
+      }
+
+      .inspector-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 12px;
+      }
+
+      .inspector-head h3 {
+        font-family: var(--font-serif);
+        font-size: 26px;
+        font-weight: 500;
+      }
+
+      .check-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
         color: var(--ink);
       }
 
-      @media (max-width: 1024px) {
-        .studio-workspace { grid-template-columns: 1fr; }
-        .inspector-panel { position: static; max-height: none; }
-        .mirror-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .drawer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      @media (max-width: 960px) {
+        .showcase,
+        .product-grid,
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
 
-    <main class="studio-workspace">
-      <section class="mirror-frame" id="mirrorStage" aria-label="Editable Website Mirror"></section>
+    <!-- Mirrored Canvas (Live Links, Bag & WhatsApp Inert While Editing) -->
+    <main id="mirrorCanvas"></main>
 
-      <aside class="inspector-panel" id="inspectorPanel" aria-label="Field Inspector">
-        <div>
-          <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold);">Inspector</div>
-          <h2 id="inspectorTitle">Select an Element</h2>
-          <p style="font-size:12px; color:var(--muted);" id="inspectorHint">Click any text, hero, or card in the mirror to edit it.</p>
-        </div>
-        <div id="inspectorFields"></div>
-      </aside>
-    </main>
+    <footer class="site-footer">
+      <nav class="footer-nav" aria-label="Mirrored Footer Navigation">
+        <button type="button" class="footer-pill active" data-page="home">Home</button>
+        <button type="button" class="footer-pill" data-page="herbal">Herbal</button>
+        <button type="button" class="footer-pill" data-page="fragrance">Fragrance</button>
+        <button type="button" class="footer-pill" data-page="cosmetics">Cosmetics</button>
+        <button type="button" class="footer-pill" data-page="about">About</button>
+      </nav>
+      <div id="mirrorFooter" data-edit="footer">
+        &copy; 2026 Essenza. Sourced from Swat, Pakistan. Pure Botanical Formulations &amp; Fine Fragrance.
+      </div>
+    </footer>
+
+    <!-- Slide-Out Element & Product Inspector -->
+    <aside class="inspector-drawer" id="inspectorDrawer" aria-label="Element Inspector">
+      <div class="inspector-head">
+        <h3 id="inspectorTitle">Edit Element</h3>
+        <button type="button" class="btn-gold" id="closeInspectorBtn">Done</button>
+      </div>
+      <div id="inspectorBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+      <div class="drawer-actions" id="inspectorActions"></div>
+    </aside>
   </div>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
-      setPersistence,
-      browserLocalPersistence,
       onAuthStateChanged,
       signInWithEmailAndPassword,
-      signOut
+      signOut,
+      setPersistence,
+      browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const REPO_OWNER = "Essenza-web";
+    const REPO_NAME = "Essenza-web";
+    const REPO_BRANCH = "main";
+    const WORKFLOW_FILE = "admin-publish.yml";
+    const PAT_STORAGE_KEY = "essenza_session_pat";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDGcxlMachJgmdzvHDCL8Ne58EwXam-E84",
@@ -448,521 +764,570 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
 
     const DEFAULT_STATE = {
       brandName: "ESSENZA",
       brandLogo: "assets/gallery/logo.jpg",
+      usdRate: 278,
+      whatsapp: "+92 345 2728832",
+      footerText: "© 2026 Essenza. Sourced from Swat, Pakistan. Pure Botanical Formulations & Fine Fragrance.",
+      navLabels: {
+        home: "Home",
+        herbal: "Herbal",
+        fragrance: "Fragrance",
+        cosmetics: "Cosmetics",
+        about: "About"
+      },
       heroTitle: "This is your natural glow. Indulge It.",
       heroSubtitle: "Crafted with pure botanical extracts & premium oils.",
       heroImage: "assets/gallery/1homepage.jpg",
+      heroCtaLabel: "Discover More",
+      heroCtaHref: "#collection",
       showcaseHeading: "Thoughtfully designed. Sustainably made. Purpose-built.",
       showcaseSubtext: "Explore our signature formulations across Herbal, Cosmetics, and Fine Fragrance.",
-      replaceHomeStrip: true,
+      showcaseCtaLabel: "Explore Collection",
+      showcaseCtaHref: "herbal.html",
+      replaceHomeStrip: false,
       homeShowcaseLimit: 6,
-      usdRate: 278,
-      whatsapp: "+92 345 2728832",
-      aboutTitle: "About Essenza",
-      aboutSubtitle: "Botanical formulations and fine fragrance crafted for everyday ritual.",
-      aboutText: "Sourced from Swat, Pakistan, Essenza pairs gentle herbal cleansers, luminous cosmetics, and composed parfums with direct WhatsApp ordering.",
-      footerText: "© 2026 Essenza. Sourced from Swat, Pakistan. Pure Botanical Formulations & Fine Fragrance.",
-      homeProducts: [],
+      homeProducts: [
+        { id: "home-1", name: "Radiance Whitening Cream — 30ml", category: "Cosmetics", size: "30ml", badge: "Natural Botanical", pricePKR: 2400, priceUSD: 9, details: "Botanical brightening cream for soft daily radiance.", image: "assets/gallery/2cosmetics.jpg", href: "cosmetics.html", inStock: true, hidden: false },
+        { id: "home-2", name: "Vitamin C Face Wash — 100ml", category: "Herbal", size: "100ml", badge: "Citrus Extract", pricePKR: 1200, priceUSD: 5, details: "Gentle daily botanical cleanser with citrus extract.", image: "assets/gallery/2herbal.jpg", href: "herbal.html", inStock: true, hidden: false },
+        { id: "home-3", name: "Rice Facewash — 100ml", category: "Herbal", size: "100ml", badge: "Brightening Booster", pricePKR: 1100, priceUSD: 4, details: "Soft rice-water cleanser for natural clarity.", image: "assets/gallery/1herbal.jpg", href: "herbal.html", inStock: true, hidden: false },
+        { id: "home-4", name: "Hudson Valley Parfum — 50ml", category: "Fragrance", size: "50ml", badge: "Signature Scent", pricePKR: 4500, priceUSD: 16, details: "Crisp botanical notes balanced over clean woods.", image: "assets/gallery/2fragrance.jpg", href: "fragrance.html", inStock: true, hidden: false },
+        { id: "home-5", name: "Imagination Parfum — 50ml", category: "Fragrance", size: "50ml", badge: "Fine Parfum", pricePKR: 4800, priceUSD: 17, details: "Luminous citrus and warm amber composition.", image: "assets/gallery/1fragrance.jpg", href: "fragrance.html", inStock: true, hidden: false },
+        { id: "home-6", name: "Radiance Whitening Cream — 12ml", category: "Cosmetics", size: "12ml", badge: "Travel Size", pricePKR: 1150, priceUSD: 4, details: "Compact travel jar for routines on the move.", image: "assets/gallery/1cosmetics.jpg", href: "cosmetics.html", inStock: true, hidden: false }
+      ],
       herbalHeroTitle: "Herbal Botanicals",
       herbalHeroSubtitle: "Small-batch botanical cleansers and extracts sourced for daily clarity.",
       herbalHeroImage: "assets/gallery/1herbal.jpg",
+      herbalHeroCtaLabel: "Discover Products",
       herbalSectionTitle: "Herbal Collection",
-      herbalProducts: [],
+      herbalProducts: [
+        { id: "h-1", name: "Vitamin C Face Wash — 100ml", size: "100ml", badge: "Citrus Extract", pricePKR: 1200, details: "Gentle daily botanical cleanser with citrus extract.", image: "assets/gallery/2herbal.jpg", inStock: true, hidden: false },
+        { id: "h-2", name: "Rice Facewash — 100ml", size: "100ml", badge: "Brightening", pricePKR: 1100, details: "Soft rice-water cleanser for natural clarity.", image: "assets/gallery/1herbal.jpg", inStock: true, hidden: false },
+        { id: "h-3", name: "Botanical Wash Reserve — 100ml", size: "100ml", badge: "Swat Extract", pricePKR: 1350, details: "Small-batch mountain herb wash.", image: "assets/gallery/2herbal.jpg", inStock: true, hidden: false },
+        { id: "h-4", name: "Gentle Rice Cleanser — 100ml", size: "100ml", badge: "Daily Care", pricePKR: 1150, details: "Low-foam everyday cleanser.", image: "assets/gallery/1herbal.jpg", inStock: true, hidden: false },
+        { id: "h-5", name: "Herbal Glow Wash — 100ml", size: "100ml", badge: "Bestseller", pricePKR: 1400, details: "Signature herbal wash for luminous skin.", image: "assets/gallery/2herbal.jpg", inStock: true, hidden: false },
+        { id: "h-6", name: "Pure Botanical Rinse — 100ml", size: "100ml", badge: "Limited", pricePKR: 1450, details: "Limited-run botanical face wash.", image: "assets/gallery/1herbal.jpg", inStock: true, hidden: false }
+      ],
       fragranceHeroTitle: "Fine Fragrance",
       fragranceHeroSubtitle: "Composed oils and signature parfums crafted for lasting presence.",
       fragranceHeroImage: "assets/gallery/1fragrance.jpg",
+      fragranceHeroCtaLabel: "Discover Products",
       fragranceSectionTitle: "Fragrance Collection",
-      fragranceProducts: [],
-      cosmeticsHeroTitle: "Cosmetics",
+      fragranceProducts: [
+        { id: "f-1", name: "Imagination Parfum — 50ml", size: "50ml", badge: "Fine Parfum", pricePKR: 4800, details: "Luminous citrus and warm amber composition.", image: "assets/gallery/1fragrance.jpg", inStock: true, hidden: false },
+        { id: "f-2", name: "Hudson Valley Parfum — 50ml", size: "50ml", badge: "Signature Scent", pricePKR: 4500, details: "Crisp botanical notes over clean woods.", image: "assets/gallery/2fragrance.jpg", inStock: true, hidden: false },
+        { id: "f-3", name: "Nocturne Reserve — 50ml", size: "50ml", badge: "Woody Notes", pricePKR: 4950, details: "Deep resinous woods and spice.", image: "assets/gallery/1fragrance.jpg", inStock: true, hidden: false },
+        { id: "f-4", name: "Amber Veil Extrait — 50ml", size: "50ml", badge: "Evening", pricePKR: 5200, details: "Concentrated labdanum, vanilla, and musk.", image: "assets/gallery/2fragrance.jpg", inStock: true, hidden: false },
+        { id: "f-5", name: "Cedar & Linen EDP — 50ml", size: "50ml", badge: "Bestseller", pricePKR: 4600, details: "Dry cedarwood and fresh neroli.", image: "assets/gallery/1fragrance.jpg", inStock: true, hidden: false },
+        { id: "f-6", name: "Atelier Discovery — 50ml", size: "50ml", badge: "Limited", pricePKR: 5100, details: "Small-batch smoky incense and bergamot.", image: "assets/gallery/2fragrance.jpg", inStock: true, hidden: false }
+      ],
+      cosmeticsHeroTitle: "Clean Cosmetics",
       cosmeticsHeroSubtitle: "Botanical creams and finish essentials in studio and travel sizes.",
       cosmeticsHeroImage: "assets/gallery/1cosmetics.jpg",
+      cosmeticsHeroCtaLabel: "Discover Products",
       cosmeticsSectionTitle: "Cosmetics Collection",
-      cosmeticsProducts: [],
-      products: []
+      cosmeticsProducts: [
+        { id: "c-1", name: "Radiance Whitening Cream — 30ml", size: "30ml", badge: "Natural Botanical", pricePKR: 2400, details: "Botanical brightening cream for daily radiance.", image: "assets/gallery/2cosmetics.jpg", inStock: true, hidden: false },
+        { id: "c-2", name: "Radiance Whitening Cream — 12ml", size: "12ml", badge: "Travel Size", pricePKR: 1150, details: "Compact travel jar for routines on the move.", image: "assets/gallery/1cosmetics.jpg", inStock: true, hidden: false },
+        { id: "c-3", name: "Luminous Finish Cream — 30ml", size: "30ml", badge: "Bestseller", pricePKR: 2550, details: "Lightweight conditioning cream.", image: "assets/gallery/2cosmetics.jpg", inStock: true, hidden: false },
+        { id: "c-4", name: "Velvet Glow Balm — 12ml", size: "12ml", badge: "Daily Care", pricePKR: 1250, details: "Nourishing botanical balm.", image: "assets/gallery/1cosmetics.jpg", inStock: true, hidden: false },
+        { id: "c-5", name: "Botanical Veil Reserve — 30ml", size: "30ml", badge: "Limited", pricePKR: 2700, details: "Small-batch studio cream.", image: "assets/gallery/2cosmetics.jpg", inStock: true, hidden: false },
+        { id: "c-6", name: "Pocket Radiance Edit — 12ml", size: "12ml", badge: "Travel Size", pricePKR: 1300, details: "Pocket-sized brightening finish.", image: "assets/gallery/1cosmetics.jpg", inStock: true, hidden: false }
+      ],
+      aboutKicker: "Origin & Craft",
+      aboutTitle: "About Essenza",
+      aboutSubtitle: "Botanical formulations and fine fragrance crafted for everyday ritual.",
+      aboutText: "Sourced from Swat, Pakistan, Essenza pairs gentle herbal cleansers, luminous cosmetics, and composed parfums with direct WhatsApp ordering.",
+      aboutContactTitle: "Direct Inquiries & Orders",
+      aboutContactNote: "Reach Essenza on WhatsApp at",
+      aboutWhatsappCta: "Message on WhatsApp",
+      aboutPillars: [
+        { title: "Herbal", text: "Small-batch cleansers and botanical extracts—including Vitamin C and Rice face washes—made for daily clarity.", linkLabel: "Explore Herbal", href: "herbal.html" },
+        { title: "Fragrance", text: "Composed oils and signature parfums—including Imagination and Hudson Valley—crafted for lasting presence.", linkLabel: "Explore Fragrance", href: "fragrance.html" },
+        { title: "Cosmetics", text: "Botanical creams and finish essentials—including Radiance Whitening Cream in 30ml and 12ml—for studio and travel.", linkLabel: "Explore Cosmetics", href: "cosmetics.html" }
+      ]
+    };
+    let state = structuredClone(DEFAULT_STATE);
+    let activePage = "home";
+    let mirrorCurrency = "PKR";
+    let pendingUploads = new Map(); // repoPath -> { base64, mime }
+    let currentSelection = null;
+
+    const resolveImg = (src) => {
+      if (!src) return "../assets/gallery/1homepage.jpg";
+      if (src.startsWith("data:") || src.startsWith("http")) return src;
+      return `../${src.replace(/^\.?\//, "")}`;
     };
 
-    let state = structuredClone(DEFAULT_STATE);
-    let activeTab = "home";
-    let selectedTarget = null;
-    let dataLoaded = false;
+    const formatMoney = (pkr) => {
+      const n = Number(pkr) || 0;
+      const rate = Number(state.usdRate) || 278;
+      return mirrorCurrency === "USD" ? `$${Math.round(n / rate)} USD` : `PKR ${n.toLocaleString("en-PK")}`;
+    };
 
-    const authGate = document.getElementById("authGate");
-    const studioShell = document.getElementById("studioShell");
-    const authStatus = document.getElementById("authStatus");
-    const mirrorStage = document.getElementById("mirrorStage");
-    const inspectorFields = document.getElementById("inspectorFields");
-    const inspectorTitle = document.getElementById("inspectorTitle");
+    const setStatus = (msg) => {
+      document.getElementById("publishStatus").textContent = msg;
+    };
 
-    const esc = (s) => String(s ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-
-    const isSafeUrl = (u) =>
-      typeof u === "string" && /^(https?:\/\/|data:image\/|\.?\/?assets\/)/i.test(u.trim());
-
-    async function loadStudioJson() {
+    async function loadContentJson() {
       try {
         const res = await fetch(`../data/studio-content.json?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          state = { ...structuredClone(DEFAULT_STATE), ...(json && typeof json === "object" ? json : {}) };
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && typeof json === "object") {
+          state = {
+            ...structuredClone(DEFAULT_STATE),
+            ...json,
+            navLabels: { ...DEFAULT_STATE.navLabels, ...(json.navLabels || {}) },
+            aboutPillars: Array.isArray(json.aboutPillars) && json.aboutPillars.length === 3
+              ? json.aboutPillars
+              : structuredClone(DEFAULT_STATE.aboutPillars)
+          };
         }
-      } catch (err) {
-        console.warn("Using default state:", err);
+      } catch {
+        setStatus("Using starter defaults");
       }
-      dataLoaded = true;
-      renderMirror();
-      renderInspector();
     }
 
-    function arrayKeyForTab(tab) {
-      if (tab === "herbal") return "herbalProducts";
-      if (tab === "fragrance") return "fragranceProducts";
-      if (tab === "cosmetics") return "cosmeticsProducts";
-      return "homeProducts";
+    function pageProductKey(page) {
+      return `${page}Products`;
+    }
+
+    function renderChrome() {
+      document.getElementById("mirrorLogo").src = resolveImg(state.brandLogo);
+      document.getElementById("mirrorBrandName").textContent = state.brandName || "ESSENZA";
+      document.getElementById("mirrorFooter").textContent = state.footerText || "";
+      document.getElementById("mirrorCurrencyBtn").textContent = mirrorCurrency;
+
+      const bagBtn = document.getElementById("mirrorBagBtn");
+      bagBtn.style.display = ["herbal", "fragrance", "cosmetics"].includes(activePage) ? "inline-flex" : "none";
+
+      document.querySelectorAll(".mirror-tab").forEach((btn) => {
+        const p = btn.dataset.page;
+        btn.textContent = state.navLabels?.[p] || p[0].toUpperCase() + p.slice(1);
+        btn.classList.toggle("active", p === activePage);
+      });
+
+      document.querySelectorAll(".footer-pill").forEach((btn) => {
+        const p = btn.dataset.page;
+        btn.textContent = state.navLabels?.[p] || p[0].toUpperCase() + p.slice(1);
+        btn.classList.toggle("active", p === activePage);
+      });
+    }
+
+    function renderProductCards(list, pageKey) {
+      return list.map((p, idx) => `
+        <article class="product-card ${p.hidden ? "is-hidden" : ""}" data-edit="product" data-list="${pageKey}" data-index="${idx}">
+          <div class="card-media">
+            ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+            <img src="${resolveImg(p.image)}" alt="${p.name || ""}" />
+          </div>
+          <div class="card-title">${p.name || ""}</div>
+          <div class="card-meta">
+            <span>${p.size || p.category || ""}</span>
+            <span>${formatMoney(p.pricePKR)}</span>
+          </div>
+        </article>
+      `).join("");
     }
 
     function renderMirror() {
-      if (!dataLoaded) return;
+      renderChrome();
+      const canvas = document.getElementById("mirrorCanvas");
 
-      if (activeTab === "json") {
-        mirrorStage.innerHTML = `
-          <div class="mirror-body">
-            <h2 style="font-family:var(--font-serif); font-size:28px; margin-bottom:10px;">Raw studio-content.json</h2>
-            <textarea class="json-editor" id="rawJsonArea">${esc(JSON.stringify(state, null, 2))}</textarea>
-            <div style="margin-top:10px; display:flex; gap:8px;">
-              <button type="button" class="btn-primary" id="applyJsonBtn">Apply JSON to Mirror</button>
+      if (activePage === "home") {
+        const list = state.replaceHomeStrip ? (state.homeProducts || []) : (state.homeProducts || []).slice(0, Number(state.homeShowcaseLimit) || 6);
+        canvas.innerHTML = `
+          <section class="hero" data-edit="homeHero">
+            <img src="${resolveImg(state.heroImage)}" alt="" class="hero-bg" />
+            <div class="hero-scrim"></div>
+            <div class="hero-content">
+              <div class="hero-copy">
+                <h1>${state.heroTitle || ""}</h1>
+                <p>${state.heroSubtitle || ""}</p>
+                <span class="btn-pill">${state.heroCtaLabel || "Discover More"} &nbsp;&rsaquo;</span>
+              </div>
+            </div>
+          </section>
+          <section class="showcase">
+            <div class="showcase-intro" data-edit="homeShowcase">
+              <h2>${state.showcaseHeading || ""}</h2>
+              <p>${state.showcaseSubtext || ""}</p>
+              <span class="btn-pill">${state.showcaseCtaLabel || "Explore Collection"} &nbsp;&rsaquo;</span>
+            </div>
+            <div class="product-grid">${renderProductCards(list, "homeProducts")}</div>
+          </section>
+        `;
+        return;
+      }
+
+      if (activePage === "about") {
+        const pillars = state.aboutPillars || DEFAULT_STATE.aboutPillars;
+        canvas.innerHTML = `
+          <section class="about-main">
+            <div class="about-header" data-edit="aboutHeader">
+              <div class="kicker">${state.aboutKicker || ""}</div>
+              <h1>${state.aboutTitle || ""}</h1>
+              <p>${state.aboutSubtitle || ""}</p>
+              <p style="margin-top:14px;">${state.aboutText || ""}</p>
+            </div>
+            <div class="about-grid">
+              ${pillars.map((pil, i) => `
+                <article class="pillar-card" data-edit="aboutPillar" data-index="${i}">
+                  <h2>${pil.title || ""}</h2>
+                  <p>${pil.text || ""}</p>
+                  <span class="pillar-link">${pil.linkLabel || "Explore"} &rsaquo;</span>
+                </article>
+              `).join("")}
+            </div>
+            <div class="contact-box" data-edit="aboutContact">
+              <div>
+                <h2>${state.aboutContactTitle || ""}</h2>
+                <p>${state.aboutContactNote || ""} <strong>${state.whatsapp || ""}</strong></p>
+              </div>
+              <span class="btn-pill">${state.aboutWhatsappCta || "Message on WhatsApp"}</span>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      const prefix = activePage;
+      const listKey = pageProductKey(activePage);
+      const list = state[listKey] || [];
+      canvas.innerHTML = `
+        <section class="hero" data-edit="categoryHero">
+          <img src="${resolveImg(state[`${prefix}HeroImage`])}" alt="" class="hero-bg" />
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <div class="hero-copy">
+              <h1>${state[`${prefix}HeroTitle`] || ""}</h1>
+              <p>${state[`${prefix}HeroSubtitle`] || ""}</p>
+              <span class="btn-pill">${state[`${prefix}HeroCtaLabel`] || "Discover Products"} &nbsp;&rsaquo;</span>
             </div>
           </div>
-        `;
-        document.getElementById("applyJsonBtn")?.addEventListener("click", () => {
-          try {
-            const parsed = JSON.parse(document.getElementById("rawJsonArea").value);
-            state = { ...structuredClone(DEFAULT_STATE), ...parsed };
-            renderMirror();
-            renderInspector();
-            document.getElementById("publishStatus").textContent = "JSON applied to mirror.";
-          } catch (e) {
-            document.getElementById("publishStatus").textContent = "Invalid JSON: " + e.message;
-          }
-        });
-        return;
-      }
-
-      const isAbout = activeTab === "about";
-      const heroTitle =
-        activeTab === "herbal" ? state.herbalHeroTitle :
-        activeTab === "fragrance" ? state.fragranceHeroTitle :
-        activeTab === "cosmetics" ? state.cosmeticsHeroTitle :
-        state.heroTitle;
-
-      const heroSubtitle =
-        activeTab === "herbal" ? state.herbalHeroSubtitle :
-        activeTab === "fragrance" ? state.fragranceHeroSubtitle :
-        activeTab === "cosmetics" ? state.cosmeticsHeroSubtitle :
-        state.heroSubtitle;
-
-      const heroImage =
-        activeTab === "herbal" ? state.herbalHeroImage :
-        activeTab === "fragrance" ? state.fragranceHeroImage :
-        activeTab === "cosmetics" ? state.cosmeticsHeroImage :
-        state.heroImage;
-
-      const heroTitleField =
-        activeTab === "herbal" ? "herbalHeroTitle" :
-        activeTab === "fragrance" ? "fragranceHeroTitle" :
-        activeTab === "cosmetics" ? "cosmeticsHeroTitle" :
-        "heroTitle";
-
-      const heroSubField =
-        activeTab === "herbal" ? "herbalHeroSubtitle" :
-        activeTab === "fragrance" ? "fragranceHeroSubtitle" :
-        activeTab === "cosmetics" ? "cosmeticsHeroSubtitle" :
-        "heroSubtitle";
-
-      const heroImgField =
-        activeTab === "herbal" ? "herbalHeroImage" :
-        activeTab === "fragrance" ? "fragranceHeroImage" :
-        activeTab === "cosmetics" ? "cosmeticsHeroImage" :
-        "heroImage";
-
-      const arrKey = arrayKeyForTab(activeTab);
-      const list = Array.isArray(state[arrKey]) ? state[arrKey] : [];
-
-      const chromeHtml = `
-        <div class="mirror-chrome">
-          <div class="mirror-brand editable-target" data-field="brandName">
-            ${isSafeUrl(state.brandLogo) ? `<img src="${esc(state.brandLogo)}" alt="Logo" />` : ""}
-            <strong style="font-family:var(--font-serif); font-size:20px; letter-spacing:0.14em;">${esc(state.brandName)}</strong>
+        </section>
+        <section class="collection-wrap">
+          <div class="collection-head">
+            <h2 data-edit="sectionTitle">${state[`${prefix}SectionTitle`] || ""}</h2>
+            <button type="button" class="btn-gold" id="addProductBtn">+ Add Product</button>
           </div>
-          <div class="mirror-nav">
-            <span data-disabled="1">Home</span>
-            <span data-disabled="1">Herbal</span>
-            <span data-disabled="1">Fragrance</span>
-            <span data-disabled="1">Cosmetics</span>
-            <span data-disabled="1">About</span>
-          </div>
-          <span class="btn-gold" data-disabled="1">Bag (0) · PKR</span>
-        </div>
+          <div class="product-grid">${renderProductCards(list, listKey)}</div>
+        </section>
       `;
-
-      const bodyHtml = isAbout ? `
-        <div class="mirror-body">
-          <h1 class="editable-target" data-field="aboutTitle" style="font-family:var(--font-serif); font-size:40px; font-weight:500;">${esc(state.aboutTitle)}</h1>
-          <p class="editable-target" data-field="aboutSubtitle" style="margin-top:8px; color:var(--muted);">${esc(state.aboutSubtitle)}</p>
-          <p class="editable-target" data-field="aboutText" style="margin-top:14px;">${esc(state.aboutText)}</p>
-          <div style="margin-top:24px; padding:18px; border:1px solid var(--gold); border-radius:12px; display:flex; justify-content:space-between; align-items:center;">
-            <span class="editable-target" data-field="whatsapp">WhatsApp: ${esc(state.whatsapp)}</span>
-            <span class="btn-primary" data-disabled="1">WhatsApp Disabled in Mirror</span>
-          </div>
-        </div>
-      ` : `
-        <div class="mirror-hero">
-          ${isSafeUrl(heroImage) ? `<img src="${esc(heroImage)}" alt="Hero" />` : ""}
-          <div class="mirror-hero-scrim editable-target" data-field="${heroImgField}">
-            <h1 class="editable-target" data-field="${heroTitleField}">${esc(heroTitle)}</h1>
-            <p class="editable-target" data-field="${heroSubField}">${esc(heroSubtitle)}</p>
-          </div>
-        </div>
-        <div class="mirror-body">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
-            <h2 class="editable-target" data-field="${activeTab === "home" ? "showcaseHeading" : `${activeTab}SectionTitle`}" style="font-family:var(--font-serif); font-size:28px; font-weight:500;">
-              ${esc(activeTab === "home" ? state.showcaseHeading : state[`${activeTab}SectionTitle`])}
-            </h2>
-            <button type="button" class="btn-gold" id="addProductBtn">+ Add Item</button>
-          </div>
-          <div class="mirror-strip">
-            ${list.map((p, idx) => {
-              const img = Array.isArray(p.images) && p.images[0] ? p.images[0] : (p.image || "");
-              return `
-                <article class="mirror-card ${selectedTarget?.arrayKey === arrKey && selectedTarget?.index === idx ? "selected" : ""}">
-                  <div class="mirror-card-img editable-target" data-array="${arrKey}" data-index="${idx}" data-field="image">
-                    ${isSafeUrl(img) ? `<img src="${esc(img)}" alt="${esc(p.name)}" />` : ""}
-                  </div>
-                  <div class="editable-target" data-array="${arrKey}" data-index="${idx}" data-field="name"><strong>${esc(p.name)}</strong></div>
-                  <div class="editable-target" data-array="${arrKey}" data-index="${idx}" data-field="badge" style="font-size:11px; color:var(--gold);">${esc(p.badge || "")}</div>
-                  <div class="editable-target" data-array="${arrKey}" data-index="${idx}" data-field="pricePKR" style="font-size:12px; color:var(--muted);">PKR ${Number(p.pricePKR || 0).toLocaleString("en-PK")} · ${esc(p.size || "")}</div>
-                  <div class="mirror-card-actions">
-                    <button type="button" data-disabled="1">Add to Bag</button>
-                    <button type="button" data-disabled="1">WhatsApp</button>
-                  </div>
-                </article>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `;
-
-      const footerHtml = `
-        <footer style="background:var(--linen); border-top:1px solid var(--border); padding:20px; text-align:center; font-size:12px; color:var(--muted);">
-          <span class="editable-target" data-field="footerText">${esc(state.footerText)}</span>
-        </footer>
-      `;
-
-      mirrorStage.innerHTML = chromeHtml + bodyHtml + footerHtml;
-
-      // Disable live links/actions inside the mirror
-      mirrorStage.querySelectorAll("a, [data-disabled='1']").forEach((el) => {
-        el.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-        });
-      });
-
-      mirrorStage.querySelectorAll(".editable-target").forEach((el) => {
-        el.addEventListener("click", (e) => {
-          e.stopPropagation();
-          selectedTarget = {
-            arrayKey: el.dataset.array || null,
-            index: el.dataset.index !== undefined ? Number(el.dataset.index) : null,
-            field: el.dataset.field
-          };
-          renderInspector();
-        });
-      });
 
       document.getElementById("addProductBtn")?.addEventListener("click", () => {
-        const nextIdx = list.length + 1;
         list.push({
-          id: `${activeTab}-${Date.now()}`,
-          name: `New ${activeTab} Item ${nextIdx}`,
-          category: activeTab === "home" ? "herbal" : activeTab,
-          badge: "Featured",
-          pricePKR: 1500,
+          id: `${prefix}-${Date.now()}`,
+          name: "New Essenza Formulation",
           size: "50ml",
+          badge: "New",
+          pricePKR: 1800,
+          details: "Small-batch botanical formulation.",
+          image: state[`${prefix}HeroImage`] || "assets/gallery/1homepage.jpg",
           inStock: true,
-          hidden: false,
-          images: ["assets/gallery/logo.jpg"]
+          hidden: false
         });
-        selectedTarget = { arrayKey: arrKey, index: list.length - 1, field: "name" };
         renderMirror();
-        renderInspector();
       });
     }
+    function openInspector(target) {
+      currentSelection = target;
+      const drawer = document.getElementById("inspectorDrawer");
+      const titleEl = document.getElementById("inspectorTitle");
+      const bodyEl = document.getElementById("inspectorBody");
+      const actionsEl = document.getElementById("inspectorActions");
+      actionsEl.innerHTML = "";
 
-    window.__essenzaAdmin = { auth, setPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, signOut, authGate, studioShell, authStatus, loadStudioJson, renderMirror, getState: () => state, setState: (s) => { state = s; }, getSelected: () => selectedTarget, setSelected: (t) => { selectedTarget = t; }, getActiveTab: () => activeTab, setActiveTab: (t) => { activeTab = t; }, inspectorFields, inspectorTitle, arrayKeyForTab };
-  </script>
-  <script type="module">
-    const ctx = window.__essenzaAdmin;
-    const {
-      auth, setPersistence, browserLocalPersistence,
-      onAuthStateChanged, signInWithEmailAndPassword, signOut,
-      authGate, studioShell, authStatus, loadStudioJson,
-      renderMirror, inspectorFields, inspectorTitle, arrayKeyForTab
-    } = ctx;
-
-    const compressImageToDataUrl = (file, maxDim = 900, quality = 0.78) =>
-      new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
-          img.onload = () => {
-            const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const g = canvas.getContext("2d");
-            g.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-    function renderInspector() {
-      const state = ctx.getState();
-      const tab = ctx.getActiveTab();
-      const sel = ctx.getSelected();
-      const arrKey = arrayKeyForTab(tab);
-      const list = Array.isArray(state[arrKey]) ? state[arrKey] : [];
-
-      let html = `
-        <div class="field"><label>Brand Name</label><input data-bind="brandName" value="${escAttr(state.brandName)}" /></div>
-        <div class="field"><label>USD Rate (PKR per USD)</label><input type="number" data-bind="usdRate" value="${Number(state.usdRate || 278)}" /></div>
-        <div class="field"><label>WhatsApp</label><input data-bind="whatsapp" value="${escAttr(state.whatsapp)}" /></div>
-        <div class="field"><label>Footer Text</label><input data-bind="footerText" value="${escAttr(state.footerText)}" /></div>
-      `;
-
-      if (sel && sel.arrayKey && Number.isInteger(sel.index) && state[sel.arrayKey]?.[sel.index]) {
-        const item = state[sel.arrayKey][sel.index];
-        const currentImg = Array.isArray(item.images) && item.images[0] ? item.images[0] : (item.image || "");
-        inspectorTitle.textContent = `Item #${sel.index + 1}`;
-        html += `
-          <hr style="border:none; border-top:1px solid var(--border);" />
-          <div class="field"><label>Name</label><input data-item-field="name" value="${escAttr(item.name || "")}" /></div>
-          <div class="field"><label>Badge</label><input data-item-field="badge" value="${escAttr(item.badge || "")}" /></div>
-          <div class="field"><label>Size</label><input data-item-field="size" value="${escAttr(item.size || "")}" /></div>
-          <div class="field"><label>Price (PKR)</label><input type="number" data-item-field="pricePKR" value="${Number(item.pricePKR || 0)}" /></div>
-          <div class="field"><label>Image Path or Data URL</label><input data-item-field="image" value="${escAttr(currentImg)}" /></div>
-          <div class="field"><label>Compress &amp; Attach Image</label><input type="file" accept="image/*" id="itemImgFile" /></div>
-          <div style="display:flex; gap:12px; font-size:12px;">
-            <label><input type="checkbox" id="itemInStock" ${item.inStock !== false ? "checked" : ""} /> In Stock</label>
-            <label><input type="checkbox" id="itemHidden" ${item.hidden === true ? "checked" : ""} /> Hidden</label>
-          </div>
+      const addImageUploader = (labelText, currentVal, onUploaded) => {
+        const wrap = document.createElement("div");
+        wrap.className = "field";
+        wrap.innerHTML = `
+          <span>${labelText}</span>
+          <input type="text" value="${currentVal || ""}" data-path-input />
+          <input type="file" accept="image/*" />
         `;
-      } else if (sel && sel.field) {
-        inspectorTitle.textContent = sel.field;
-        const val = state[sel.field] ?? "";
-        html += `
-          <hr style="border:none; border-top:1px solid var(--border);" />
-          <div class="field"><label>${escAttr(sel.field)}</label><textarea rows="4" data-bind="${escAttr(sel.field)}">${escAttr(String(val))}</textarea></div>
-          ${/image|logo/i.test(sel.field) ? `<div class="field"><label>Compress &amp; Attach Image</label><input type="file" accept="image/*" id="fieldImgFile" /></div>` : ""}
-        `;
-      } else {
-        inspectorTitle.textContent = "Inspector";
+        const textInp = wrap.querySelector("[data-path-input]");
+        const fileInp = wrap.querySelector('input[type="file"]');
+        textInp.addEventListener("input", () => onUploaded(textInp.value.trim()));
+        fileInp.addEventListener("change", async () => {
+          const file = fileInp.files?.[0];
+          if (!file) return;
+          const compressed = await compressImageToCanvas(file);
+          const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/\.[^.]+$/, ".jpg");
+          const repoPath = `assets/gallery/${Date.now()}-${safeName}`;
+          pendingUploads.set(repoPath, compressed);
+          textInp.value = repoPath;
+          onUploaded(repoPath);
+          setStatus(`Queued image: ${repoPath}`);
+        });
+        bodyEl.appendChild(wrap);
+      };
+
+      const addField = (label, value, onInput, multiline = false, type = "text") => {
+        const lbl = document.createElement("label");
+        lbl.className = "field";
+        lbl.textContent = label;
+        const el = document.createElement(multiline ? "textarea" : "input");
+        if (!multiline) el.type = type;
+        el.value = value ?? "";
+        el.addEventListener("input", () => onInput(el.value));
+        lbl.appendChild(el);
+        bodyEl.appendChild(lbl);
+      };
+
+      bodyEl.innerHTML = "";
+
+      if (target.type === "global") {
+        titleEl.textContent = "Site & Currency";
+        addField("USD Rate (PKR per $1)", state.usdRate, (v) => { state.usdRate = Number(v) || 278; }, false, "number");
+        addField("WhatsApp Number", state.whatsapp, (v) => { state.whatsapp = v; });
+        if (activePage === "home") {
+          addField("Home Showcase Limit", state.homeShowcaseLimit, (v) => { state.homeShowcaseLimit = Math.max(1, Number(v) || 6); }, false, "number");
+          const chk = document.createElement("label");
+          chk.className = "check-row";
+          chk.innerHTML = `<input type="checkbox" ${state.replaceHomeStrip ? "checked" : ""} /> Replace static Home strip with homeProducts`;
+          chk.querySelector("input").addEventListener("change", (e) => { state.replaceHomeStrip = e.target.checked; renderMirror(); });
+          bodyEl.appendChild(chk);
+        }
+      } else if (target.type === "brand") {
+        titleEl.textContent = "Brand & Logo";
+        addField("Brand Name", state.brandName, (v) => { state.brandName = v; renderChrome(); });
+        addImageUploader("Logo Image", state.brandLogo, (v) => { state.brandLogo = v; renderChrome(); });
+      } else if (target.type === "footer") {
+        titleEl.textContent = "Footer Text";
+        addField("Footer", state.footerText, (v) => { state.footerText = v; renderChrome(); }, true);
+      } else if (target.type === "homeHero") {
+        titleEl.textContent = "Home Hero";
+        addField("Headline", state.heroTitle, (v) => { state.heroTitle = v; renderMirror(); });
+        addField("Subtitle", state.heroSubtitle, (v) => { state.heroSubtitle = v; renderMirror(); }, true);
+        addField("CTA Label", state.heroCtaLabel, (v) => { state.heroCtaLabel = v; renderMirror(); });
+        addImageUploader("Hero Image", state.heroImage, (v) => { state.heroImage = v; renderMirror(); });
+      } else if (target.type === "homeShowcase") {
+        titleEl.textContent = "Showcase Intro";
+        addField("Heading", state.showcaseHeading, (v) => { state.showcaseHeading = v; renderMirror(); });
+        addField("Subtext", state.showcaseSubtext, (v) => { state.showcaseSubtext = v; renderMirror(); }, true);
+        addField("CTA Label", state.showcaseCtaLabel, (v) => { state.showcaseCtaLabel = v; renderMirror(); });
+      } else if (target.type === "categoryHero" || target.type === "sectionTitle") {
+        const p = activePage;
+        titleEl.textContent = `${p[0].toUpperCase() + p.slice(1)} Section`;
+        addField("Hero Title", state[`${p}HeroTitle`], (v) => { state[`${p}HeroTitle`] = v; renderMirror(); });
+        addField("Hero Subtitle", state[`${p}HeroSubtitle`], (v) => { state[`${p}HeroSubtitle`] = v; renderMirror(); }, true);
+        addField("Hero CTA", state[`${p}HeroCtaLabel`], (v) => { state[`${p}HeroCtaLabel`] = v; renderMirror(); });
+        addField("Section Title", state[`${p}SectionTitle`], (v) => { state[`${p}SectionTitle`] = v; renderMirror(); });
+        addImageUploader("Hero Image", state[`${p}HeroImage`], (v) => { state[`${p}HeroImage`] = v; renderMirror(); });
+      } else if (target.type === "aboutHeader") {
+        titleEl.textContent = "About Header";
+        addField("Kicker", state.aboutKicker, (v) => { state.aboutKicker = v; renderMirror(); });
+        addField("Title", state.aboutTitle, (v) => { state.aboutTitle = v; renderMirror(); });
+        addField("Subtitle", state.aboutSubtitle, (v) => { state.aboutSubtitle = v; renderMirror(); }, true);
+        addField("Body Text", state.aboutText, (v) => { state.aboutText = v; renderMirror(); }, true);
+      } else if (target.type === "aboutPillar") {
+        const pil = state.aboutPillars[target.index];
+        titleEl.textContent = "About Pillar";
+        addField("Title", pil.title, (v) => { pil.title = v; renderMirror(); });
+        addField("Description", pil.text, (v) => { pil.text = v; renderMirror(); }, true);
+        addField("Link Label", pil.linkLabel, (v) => { pil.linkLabel = v; renderMirror(); });
+      } else if (target.type === "aboutContact") {
+        titleEl.textContent = "Direct Inquiries";
+        addField("Heading", state.aboutContactTitle, (v) => { state.aboutContactTitle = v; renderMirror(); });
+        addField("Note", state.aboutContactNote, (v) => { state.aboutContactNote = v; renderMirror(); }, true);
+        addField("WhatsApp Number", state.whatsapp, (v) => { state.whatsapp = v; renderMirror(); });
+        addField("Button Label", state.aboutWhatsappCta, (v) => { state.aboutWhatsappCta = v; renderMirror(); });
+      } else if (target.type === "product") {
+        const arr = state[target.list];
+        const prod = arr[target.index];
+        titleEl.textContent = "Edit Product";
+        addField("Name", prod.name, (v) => { prod.name = v; renderMirror(); });
+        addField("Size", prod.size, (v) => { prod.size = v; renderMirror(); });
+        addField("Badge", prod.badge, (v) => { prod.badge = v; renderMirror(); });
+        addField("Price (PKR)", prod.pricePKR, (v) => { prod.pricePKR = Number(v) || 0; renderMirror(); }, false, "number");
+        addField("Details", prod.details, (v) => { prod.details = v; }, true);
+        addImageUploader("Product Image", prod.image, (v) => { prod.image = v; renderMirror(); });
+
+        const stockChk = document.createElement("label");
+        stockChk.className = "check-row";
+        stockChk.innerHTML = `<input type="checkbox" ${prod.inStock !== false ? "checked" : ""} /> In Stock`;
+        stockChk.querySelector("input").addEventListener("change", (e) => { prod.inStock = e.target.checked; });
+        bodyEl.appendChild(stockChk);
+
+        const hideChk = document.createElement("label");
+        hideChk.className = "check-row";
+        hideChk.innerHTML = `<input type="checkbox" ${prod.hidden ? "checked" : ""} /> Hide on Storefront`;
+        hideChk.querySelector("input").addEventListener("change", (e) => { prod.hidden = e.target.checked; renderMirror(); });
+        bodyEl.appendChild(hideChk);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-gold";
+        delBtn.textContent = "Remove Item";
+        delBtn.addEventListener("click", () => {
+          arr.splice(target.index, 1);
+          drawer.classList.remove("open");
+          renderMirror();
+        });
+        actionsEl.appendChild(delBtn);
       }
 
-      if (tab !== "about" && tab !== "json") {
-        html += `
-          <hr style="border:none; border-top:1px solid var(--border);" />
-          <div style="font-size:12px; font-weight:600;">${arrKey} (${list.length})</div>
-          <div class="product-manager-list">
-            ${list.map((p, i) => `
-              <div class="pm-row">
-                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${i + 1}. ${escAttr(p.name || "Item")}</span>
-                <div class="pm-btns">
-                  <button type="button" data-move="${i},-1">&uarr;</button>
-                  <button type="button" data-move="${i},1">&darr;</button>
-                  <button type="button" data-del="${i}">&times;</button>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `;
+      drawer.classList.add("open");
+    }
+
+    async function compressImageToCanvas(file, maxDim = 1400, quality = 0.84) {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", quality);
+      return { base64: dataUrl.split(",")[1], mime: "image/jpeg" };
+    }
+
+    async function uploadQueuedImages(pat) {
+      for (const [repoPath, payload] of pendingUploads.entries()) {
+        const metaUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${encodeURIComponent(repoPath)}?ref=${REPO_BRANCH}`;
+        let sha;
+        const existing = await fetch(metaUrl, {
+          headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" }
+        });
+        if (existing.ok) {
+          const info = await existing.json();
+          sha = info.sha;
+        }
+        const putRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${repoPath}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${pat}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `chore(admin): upload ${repoPath}`,
+            content: payload.base64,
+            branch: REPO_BRANCH,
+            ...(sha ? { sha } : {})
+          })
+        });
+        if (!putRes.ok) throw new Error(`Image upload failed (${repoPath})`);
       }
-
-      inspectorFields.innerHTML = html;
-
-      inspectorFields.querySelectorAll("[data-bind]").forEach((el) => {
-        el.addEventListener("input", () => {
-          const key = el.dataset.bind;
-          state[key] = el.type === "number" ? Number(el.value) || 0 : el.value;
-          renderMirror();
-        });
-      });
-
-      inspectorFields.querySelectorAll("[data-item-field]").forEach((el) => {
-        el.addEventListener("input", () => {
-          const item = state[sel.arrayKey][sel.index];
-          const field = el.dataset.itemField;
-          if (field === "pricePKR") item.pricePKR = Number(el.value) || 0;
-          else if (field === "image") { item.images = [el.value]; item.image = el.value; }
-          else item[field] = el.value;
-          renderMirror();
-        });
-      });
-
-      document.getElementById("itemInStock")?.addEventListener("change", (e) => {
-        state[sel.arrayKey][sel.index].inStock = e.target.checked;
-      });
-      document.getElementById("itemHidden")?.addEventListener("change", (e) => {
-        state[sel.arrayKey][sel.index].hidden = e.target.checked;
-        renderMirror();
-      });
-
-      document.getElementById("itemImgFile")?.addEventListener("change", async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const dataUrl = await compressImageToDataUrl(file);
-        const item = state[sel.arrayKey][sel.index];
-        item.images = [dataUrl];
-        item.image = dataUrl;
-        renderMirror();
-        renderInspector();
-      });
-
-      document.getElementById("fieldImgFile")?.addEventListener("change", async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        state[sel.field] = await compressImageToDataUrl(file);
-        renderMirror();
-        renderInspector();
-      });
-
-      inspectorFields.querySelectorAll("[data-move]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const [i, delta] = btn.dataset.move.split(",").map(Number);
-          const j = i + delta;
-          if (j < 0 || j >= list.length) return;
-          [list[i], list[j]] = [list[j], list[i]];
-          ctx.setSelected({ arrayKey: arrKey, index: j, field: "name" });
-          renderMirror();
-          renderInspector();
-        });
-      });
-
-      inspectorFields.querySelectorAll("[data-del]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          list.splice(Number(btn.dataset.del), 1);
-          ctx.setSelected(null);
-          renderMirror();
-          renderInspector();
-        });
-      });
+      pendingUploads.clear();
     }
 
-    ctx.renderInspector = renderInspector;
-
-    function escAttr(s) {
-      return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-    }
-
-    // Tabs
-    document.getElementById("pageTabs").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-tab]");
-      if (!btn) return;
-      document.querySelectorAll("#pageTabs .tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      ctx.setActiveTab(btn.dataset.tab);
-      ctx.setSelected(null);
-      renderMirror();
-      renderInspector();
-    });
-
-    // Reload & Download
-    document.getElementById("reloadJsonBtn").addEventListener("click", loadStudioJson);
-    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(ctx.getState(), null, 2) + "\n"], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "studio-content.json";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-
-    // Publish via GitHub Actions workflow_dispatch (session PAT only, never hardcoded)
-    document.getElementById("publishBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("publishStatus");
-      const repo = document.getElementById("ghRepo").value.trim();
-      const ref = document.getElementById("ghBranch").value.trim() || "main";
-      const pat = document.getElementById("ghPat").value.trim();
-      if (!repo || !pat) {
-        statusEl.textContent = "Enter repo and session PAT to dispatch.";
+    async function publishAll() {
+      const patInput = document.getElementById("sessionPat");
+      const pat = (patInput.value || sessionStorage.getItem(PAT_STORAGE_KEY) || "").trim();
+      if (!pat) {
+        setStatus("Paste session PAT first");
+        patInput.focus();
         return;
       }
-      statusEl.textContent = "Dispatching workflow...";
-      try {
-        const res = await fetch(
-          `https://api.github.com/repos/${repo}/actions/workflows/admin-publish.yml/dispatches`,
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${pat}`,
-              Accept: "application/vnd.github+json",
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              ref,
-              inputs: { payload_json: JSON.stringify(ctx.getState()) }
-            })
-          }
-        );
-        statusEl.textContent = res.ok
-          ? "Published! GitHub Actions is updating data/studio-content.json."
-          : `Dispatch failed (${res.status}). Check PAT Actions/Contents permissions.`;
-      } catch (err) {
-        statusEl.textContent = "Network error: " + err.message;
-      }
-    });
+      sessionStorage.setItem(PAT_STORAGE_KEY, pat);
 
-    // Auth Login & Lifecycle
+      const btn = document.getElementById("publishBtn");
+      btn.disabled = true;
+      try {
+        if (pendingUploads.size) {
+          setStatus(`Uploading ${pendingUploads.size} image(s)...`);
+          await uploadQueuedImages(pat);
+        }
+        setStatus("Publishing via GitHub Actions...");
+        const dispatchUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
+        const res = await fetch(dispatchUrl, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${pat}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            ref: REPO_BRANCH,
+            inputs: { payload_json: JSON.stringify(state) }
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || `HTTP ${res.status}`);
+        }
+        setStatus("Published — workflow running");
+      } catch (err) {
+        setStatus(`Publish failed: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Events
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      authStatus.textContent = "Signing in...";
+      const errEl = document.getElementById("loginError");
+      errEl.textContent = "";
       try {
-        await setPersistence(auth, browserLocalPersistence);
         await signInWithEmailAndPassword(
           auth,
-          document.getElementById("authEmail").value.trim(),
-          document.getElementById("authPassword").value
+          document.getElementById("loginEmail").value.trim(),
+          document.getElementById("loginPassword").value
         );
-        authStatus.textContent = "";
       } catch (err) {
-        authStatus.textContent = err.message || "Sign-in failed.";
+        errEl.textContent = err.message || "Sign-in failed.";
       }
     });
 
-    document.getElementById("signOutBtn").addEventListener("click", () => signOut(auth));
+    document.getElementById("signOutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(PAT_STORAGE_KEY);
+      signOut(auth);
+    });
 
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        studioShell.classList.remove("ready");
-        authGate.style.display = "grid";
+    document.getElementById("closeInspectorBtn").addEventListener("click", () => {
+      document.getElementById("inspectorDrawer").classList.remove("open");
+    });
+
+    document.getElementById("globalSettingsBtn").addEventListener("click", () => openInspector({ type: "global" }));
+    document.getElementById("publishBtn").addEventListener("click", publishAll);
+
+    document.getElementById("mirrorCurrencyBtn").addEventListener("click", () => {
+      mirrorCurrency = mirrorCurrency === "PKR" ? "USD" : "PKR";
+      renderMirror();
+    });
+
+    document.addEventListener("click", (e) => {
+      const pageBtn = e.target.closest("[data-page]");
+      if (pageBtn) {
+        activePage = pageBtn.dataset.page;
+        document.getElementById("inspectorDrawer").classList.remove("open");
+        renderMirror();
         return;
       }
-      authGate.style.display = "none";
-      studioShell.classList.add("ready");
-      await loadStudioJson();
+      const editEl = e.target.closest("[data-edit]");
+      if (!editEl) return;
+      document.querySelectorAll("[data-edit].selected").forEach((el) => el.classList.remove("selected"));
+      editEl.classList.add("selected");
+      openInspector({
+        type: editEl.dataset.edit,
+        list: editEl.dataset.list,
+        index: editEl.dataset.index !== undefined ? Number(editEl.dataset.index) : undefined
+      });
+    });
+
+    const savedPat = sessionStorage.getItem(PAT_STORAGE_KEY);
+    if (savedPat) document.getElementById("sessionPat").value = savedPat;
+
+    onAuthStateChanged(auth, async (user) => {
+      const gate = document.getElementById("authGate");
+      const shell = document.getElementById("studioShell");
+      if (user) {
+        gate.style.display = "none";
+        shell.classList.add("ready");
+        await loadContentJson();
+        renderMirror();
+      } else {
+        shell.classList.remove("ready");
+        gate.style.display = "flex";
+      }
     });
   </script>
 </body>
 </html>
-
