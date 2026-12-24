@@ -134,6 +134,7 @@
       border-radius: 999px;
       cursor: pointer;
     }
+
     /* White + Gold Editorial About Layout (No Photo Hero) */
     .about-main {
       max-width: 1040px;
@@ -307,11 +308,11 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="index.html">Home</a>
-        <a href="herbal.html">Herbal</a>
-        <a href="fragrance.html">Fragrance</a>
-        <a href="cosmetics.html">Cosmetics</a>
-        <a href="about.html" class="active">About</a>
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="herbal.html" data-nav="herbal">Herbal</a>
+        <a href="fragrance.html" data-nav="fragrance">Fragrance</a>
+        <a href="cosmetics.html" data-nav="cosmetics">Cosmetics</a>
+        <a href="about.html" class="active" data-nav="about">About</a>
       </nav>
 
       <div class="header-actions">
@@ -324,7 +325,7 @@
   </header>
   <main class="about-main">
     <section class="about-header">
-      <div class="kicker">Origin &amp; Craft</div>
+      <div class="kicker" id="aboutKicker">Origin &amp; Craft</div>
       <h1 id="aboutTitle">About Essenza</h1>
       <p id="aboutSubtitle">Botanical formulations and fine fragrance crafted for everyday ritual.</p>
       <p id="aboutText" style="margin-top:16px;">
@@ -334,27 +335,27 @@
 
     <section class="about-grid" aria-label="Essenza Collections">
       <article class="pillar-card">
-        <h2>Herbal</h2>
-        <p>Small-batch cleansers and botanical extracts—including Vitamin C and Rice face washes—made for daily clarity.</p>
-        <a href="herbal.html" class="pillar-link">Explore Herbal &rsaquo;</a>
+        <h2 id="pillarHerbalTitle">Herbal</h2>
+        <p id="pillarHerbalText">Small-batch cleansers and botanical extracts—including Vitamin C and Rice face washes—made for daily clarity.</p>
+        <a href="herbal.html" class="pillar-link" id="pillarHerbalLink">Explore Herbal &rsaquo;</a>
       </article>
 
       <article class="pillar-card">
-        <h2>Fragrance</h2>
-        <p>Composed oils and signature parfums—including Imagination and Hudson Valley—crafted for lasting presence.</p>
-        <a href="fragrance.html" class="pillar-link">Explore Fragrance &rsaquo;</a>
+        <h2 id="pillarFragranceTitle">Fragrance</h2>
+        <p id="pillarFragranceText">Composed oils and signature parfums—including Imagination and Hudson Valley—crafted for lasting presence.</p>
+        <a href="fragrance.html" class="pillar-link" id="pillarFragranceLink">Explore Fragrance &rsaquo;</a>
       </article>
 
       <article class="pillar-card">
-        <h2>Cosmetics</h2>
-        <p>Botanical creams and finish essentials—including Radiance Whitening Cream in 30ml and 12ml—for studio and travel.</p>
-        <a href="cosmetics.html" class="pillar-link">Explore Cosmetics &rsaquo;</a>
+        <h2 id="pillarCosmeticsTitle">Cosmetics</h2>
+        <p id="pillarCosmeticsText">Botanical creams and finish essentials—including Radiance Whitening Cream in 30ml and 12ml—for studio and travel.</p>
+        <a href="cosmetics.html" class="pillar-link" id="pillarCosmeticsLink">Explore Cosmetics &rsaquo;</a>
       </article>
     </section>
 
     <section class="contact-box" aria-label="WhatsApp Inquiries">
       <div>
-        <h2>Direct Inquiries &amp; Orders</h2>
+        <h2 id="aboutContactTitle">Direct Inquiries &amp; Orders</h2>
         <p id="aboutContactNote">Reach Essenza on WhatsApp at <strong id="aboutWhatsappDisplay">+92 345 2728832</strong> for availability, pricing, and delivery details.</p>
       </div>
       <a id="aboutWhatsappLink" class="btn-wa-pill" href="https://wa.me/923452728832" target="_blank" rel="noopener">
@@ -365,17 +366,16 @@
 
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="Footer Navigation">
-      <a href="index.html">Home</a>
-      <a href="herbal.html">Herbal</a>
-      <a href="fragrance.html">Fragrance</a>
-      <a href="cosmetics.html">Cosmetics</a>
-      <a href="about.html" class="active">About</a>
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="herbal.html" data-nav="herbal">Herbal</a>
+      <a href="fragrance.html" data-nav="fragrance">Fragrance</a>
+      <a href="cosmetics.html" data-nav="cosmetics">Cosmetics</a>
+      <a href="about.html" class="active" data-nav="about">About</a>
     </nav>
     <div id="siteFooter">
       &copy; 2026 Essenza. Sourced from Swat, Pakistan. Pure Botanical Formulations &amp; Fine Fragrance.
     </div>
   </footer>
-
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       const currencyToggle = document.getElementById("currencyToggle");
@@ -390,6 +390,10 @@
       const isSafeAssetUrl = (url) =>
         typeof url === "string" && /^(https?:\/\/|data:image\/|\.?\/?assets\/)/i.test(url.trim());
 
+      const isSafePageHref = (href) =>
+        typeof href === "string" &&
+        /^(?:\.?\/)?(?:index|herbal|fragrance|cosmetics|about)\.html(?:#[\w-]+)?$/i.test(href.trim());
+
       try {
         const res = await fetch(`data/studio-content.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
@@ -398,27 +402,87 @@
 
         const setText = (id, val) => {
           const el = document.getElementById(id);
-          if (el && typeof val === "string" && val.trim()) el.textContent = val;
+          if (el && typeof val === "string" && val.trim()) el.textContent = val.trim();
         };
 
+        const aboutObj = data.aboutPage && typeof data.aboutPage === "object" ? data.aboutPage : {};
+
         setText("brandName", data.brandName);
-        setText("aboutTitle", data.aboutTitle || (data.aboutPage && data.aboutPage.title));
-        setText("aboutSubtitle", data.aboutSubtitle || (data.aboutPage && data.aboutPage.subtitle));
-        setText("aboutText", data.aboutText || (data.aboutPage && data.aboutPage.body));
+        if (typeof data.brandName === "string" && data.brandName.trim()) {
+          document.title = `${data.brandName.trim()} — About`;
+        }
+
+        setText("aboutKicker", data.aboutKicker || aboutObj.kicker || data.aboutOriginLabel);
+        setText("aboutTitle", data.aboutTitle || aboutObj.title);
+        setText("aboutSubtitle", data.aboutSubtitle || aboutObj.subtitle);
+        setText("aboutText", data.aboutText || aboutObj.body);
+        setText("aboutContactTitle", data.aboutContactTitle || aboutObj.contactTitle);
         setText("siteFooter", data.footerText);
+
+        if (data.navLabels && typeof data.navLabels === "object") {
+          ["home", "herbal", "fragrance", "cosmetics", "about"].forEach((key) => {
+            const label = data.navLabels[key];
+            if (typeof label === "string" && label.trim()) {
+              document.querySelectorAll(`[data-nav="${key}"]`).forEach((link) => {
+                link.textContent = label.trim();
+              });
+            }
+          });
+        }
+
+        const pillars = Array.isArray(data.aboutPillars) ? data.aboutPillars : (Array.isArray(aboutObj.pillars) ? aboutObj.pillars : null);
+        const pillarConfig = [
+          { titleId: "pillarHerbalTitle", textId: "pillarHerbalText", linkId: "pillarHerbalLink", defaultHref: "herbal.html" },
+          { titleId: "pillarFragranceTitle", textId: "pillarFragranceText", linkId: "pillarFragranceLink", defaultHref: "fragrance.html" },
+          { titleId: "pillarCosmeticsTitle", textId: "pillarCosmeticsText", linkId: "pillarCosmeticsLink", defaultHref: "cosmetics.html" }
+        ];
+
+        if (pillars && pillars.length) {
+          pillarConfig.forEach((cfg, idx) => {
+            const p = pillars[idx];
+            if (!p) return;
+            setText(cfg.titleId, p.title);
+            setText(cfg.textId, p.text || p.description);
+            const linkEl = document.getElementById(cfg.linkId);
+            if (linkEl) {
+              if (typeof p.linkLabel === "string" && p.linkLabel.trim()) {
+                linkEl.innerHTML = `${p.linkLabel.trim()} &rsaquo;`;
+              }
+              if (isSafePageHref(p.href)) {
+                linkEl.href = p.href.trim();
+              }
+            }
+          });
+        }
 
         if (isSafeAssetUrl(data.brandLogo || data.logo)) {
           document.getElementById("brandLogo").src = (data.brandLogo || data.logo).trim();
         }
 
-        const rawWa = data.whatsapp || data.whatsappNumber || (data.aboutPage && data.aboutPage.whatsapp);
-        if (typeof rawWa === "string" && rawWa.trim()) {
-          const digits = rawWa.replace(/\D/g, "");
-          if (digits.length >= 8) {
-            document.getElementById("aboutWhatsappDisplay").textContent = rawWa.trim();
-            const text = encodeURIComponent("Hello Essenza, I would like to inquire about your formulations.");
-            document.getElementById("aboutWhatsappLink").href = `https://wa.me/${digits}?text=${text}`;
-          }
+        const rawWa = data.whatsapp || data.whatsappNumber || aboutObj.whatsapp;
+        const noteVal = data.aboutContactNote || aboutObj.contactNote;
+        const displayWa = typeof rawWa === "string" && rawWa.trim() ? rawWa.trim() : "+92 345 2728832";
+        const digits = displayWa.replace(/\D/g, "");
+
+        const noteEl = document.getElementById("aboutContactNote");
+        if (noteEl && typeof noteVal === "string" && noteVal.trim()) {
+          noteEl.innerHTML = `${noteVal.trim()} <strong id="aboutWhatsappDisplay">${displayWa}</strong>`;
+        } else {
+          const waDisp = document.getElementById("aboutWhatsappDisplay");
+          if (waDisp) waDisp.textContent = displayWa;
+        }
+
+        const waBtn = document.getElementById("aboutWhatsappLink");
+        if (waBtn && typeof data.aboutWhatsappCta === "string" && data.aboutWhatsappCta.trim()) {
+          waBtn.textContent = data.aboutWhatsappCta.trim();
+        }
+        if (waBtn && digits.length >= 8) {
+          const msg = encodeURIComponent(
+            typeof aboutObj.whatsappMessage === "string" && aboutObj.whatsappMessage.trim()
+              ? aboutObj.whatsappMessage.trim()
+              : "Hello Essenza, I would like to inquire about your formulations."
+          );
+          waBtn.href = `https://wa.me/${digits}?text=${msg}`;
         }
       } catch (err) {
         console.warn("Studio JSON not loaded on About page, using defaults:", err);
